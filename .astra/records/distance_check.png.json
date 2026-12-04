@@ -1,17 +1,17 @@
 {
   "address": "distance_check",
-  "content_hash": "sha256:9cf5d3051218f457b9c2b25f9496364ba0d87fb8c88d60bf868e01bcdc3756e5",
+  "content_hash": "sha256:6c468a618e5dda812114c20f7bc0a33b4915ef7e8fc942f29dafba1446df71c9",
   "generated_by": {
-    "commit": "85678ca6419d975d74764acb009c9a25ff909348",
+    "commit": "5b92d625a1d79c0d895a484bd70758774042f36e",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T14:23:43.299Z",
+    "finished": "2026-12-04T15:35:43.126Z",
     "inputs": [
       {
-        "content_hash": "sha256:12ad3610f22e96c1fcff1d5d91de10932c75471ec914cfea13aab1aa0e607748",
+        "content_hash": "sha256:641790864bfa26ea7d425605db058144ff6a2232f037ae266caebae0dd9fe46a",
         "entry": "src_plot_distance_check",
-        "size": 2953
+        "size": 2966
       },
       {
         "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
@@ -43,8 +43,8 @@
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T14:23:42.010Z"
+    "started": "2026-12-04T15:35:42.013Z"
   },
-  "size": 121606,
+  "size": 123488,
   "spec_version": "0.1.0"
 }

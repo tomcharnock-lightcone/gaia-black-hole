@@ -19,6 +19,8 @@ analyses:
   search: {path: search}
   with_gsp_phot: {path: ., commit: 9fbb2849d5b4f92ae13620ad3fc0633a7eb2440f}  # the analysis while GSP-Phot's mass was still an option
   with_positions_only: {path: ., commit: b6cdbb9e202a7c4c4720ac1abd3f063bc03a48af}  # the analysis while the positions alone were still an option
+  with_per_ccd: {path: ., commit: 8a67371484050c99d99923f07f1d34cc03b66e83}  # the analysis while each CCD on its own was still an option
+  with_velocities_only: {path: ., commit: 8a67371484050c99d99923f07f1d34cc03b66e83}  # the analysis while the velocities alone were still an option
 
 inputs:
   src_style:
@@ -267,8 +269,8 @@ outputs:
     label: Is it in the mass gap?
     description: >-
       The companion's mass from Gaia's data: DR4's binary mass for it, and ours by each
-      distance and from the velocities alone (a minimum), against the pair-instability gap
-      and Gaia BH3, among DR4's other black holes.
+      distance, against the pair-instability gap and Gaia BH3, among DR4's other black
+      holes.
     inputs:
       - src_plot_mass_gap
       - src_style
@@ -277,7 +279,6 @@ outputs:
       - companion_mass#face_value_parallax
       - companion_mass#calibrated_parallax
       - companion_mass#baseline
-      - companion_mass#velocities_only
     recipe:
       command: >-
         python {inputs.src_plot_mass_gap} --black-holes {inputs.dr4_black_holes}
@@ -285,7 +286,6 @@ outputs:
         --row uncalibrated={inputs.companion_mass#face_value_parallax}
         --row calibrated={inputs.companion_mass#calibrated_parallax}
         --row orbital={inputs.companion_mass#baseline}
-        --row velocities_only={inputs.companion_mass#velocities_only}
         --out {output}
 
   orbit_animation:
@@ -318,27 +318,23 @@ outputs:
     format: csv
     label: The companion's mass, by route
     description: >-
-      One row per route (orbital: the orbit's own distance;
-      calibrated: Gaia's parallax with its zero-point correction; uncalibrated: at face
-      value; velocities_only: a minimum mass from the velocities alone): the
-      parallax and distance, the visible star's mass, the companion's mass with its 1σ
-      range, whether it lies in the gap, how far the route's distance is
-      from the orbit's own in sigma, and the probability that the companion is heavier than
-      Gaia BH3.
+      One row per distance (orbital: the orbit's own; calibrated: Gaia's parallax with its
+      zero-point correction; uncalibrated: at face value): the parallax and distance, the
+      visible star's mass, the companion's mass with its 1σ range, how far the distance is
+      from the orbit's own in sigma, and the chance, in per cent, that the companion is
+      heavier than Gaia BH3.
     inputs:
       - src_table_masses
       - distances
       - companion_mass#baseline
       - companion_mass#calibrated_parallax
       - companion_mass#face_value_parallax
-      - companion_mass#velocities_only
     recipe:
       command: >-
         python {inputs.src_table_masses} --distances {inputs.distances}
         --row orbital={inputs.companion_mass#baseline}
         --row calibrated={inputs.companion_mass#calibrated_parallax}
         --row uncalibrated={inputs.companion_mass#face_value_parallax}
-        --row velocities_only={inputs.companion_mass#velocities_only}
         --out {output}
 
   ground_comparison:
@@ -374,15 +370,9 @@ universes:
       fit_data: positions_and_velocities
       outliers: clip_5_sigma
       noise: inflate_per_dataset
-      measurements: per_ccd
+      measurements: per_transit
       primary_mass: sed
       distance: orbital
-  velocities_only:
-    description: >-
-      Baseline with Gaia's radial velocities alone: a minimum mass for the companion, which
-      needs no inclination and no distance at all.
-    derived_from: baseline
-    decisions: {fit_data: velocities_only}
   calibrated_parallax:
     description: >-
       Baseline with the distance from Gaia's parallax with its zero-point correction: a second distance,
@@ -395,12 +385,6 @@ universes:
       answer survive it?
     derived_from: baseline
     decisions: {distance: uncalibrated}
-  per_transit:
-    description: >-
-      Baseline with each transit's CCD measurements averaged into one: are the CCDs of one
-      transit independent?
-    derived_from: baseline
-    decisions: {measurements: per_transit}
 
 decisions:
   fit_data:
@@ -408,19 +392,21 @@ decisions:
     rationale: >-
       Gaia measures the star's position on the sky and its radial velocity. The positions
       give the orbit's shape, size in angle and inclination; the velocities give its size
-      in kilometres, independent of distance. Each alone tells part of the story: the
-      velocities alone give a minimum mass with no distance at all, and the positions
-      alone cover less than one of the star's orbits.
+      in kilometres, independent of distance. Each alone falls short, so we fit them
+      together.
     options:
       positions_and_velocities:
         label: Positions and velocities together
       velocities_only:
         label: The radial velocities alone
+        excluded: >-
+          Our fit to the velocities alone, which need no distance, bounded the companion's
+          minimum mass only loosely from below and hardly from above.
+        insights: [velocities_alone_loose]
       positions_only:
         label: The positions alone
         excluded: >-
-          Gaia's five years cover less than one of the star's orbits, and our fit to the
-          positions alone left the companion's mass unconstrained.
+          Our fit to the positions alone left the companion's mass unconstrained.
         insights: [positions_alone_fail]
   outliers:
     label: Which position measurements to trust
@@ -443,13 +429,18 @@ decisions:
     label: What counts as one measurement
     rationale: >-
       At each transit Gaia measures the star on up to nine CCDs. They share the satellite's
-      pointing and calibration at that moment, so they need not be independent. We fit each
-      CCD's measurement as its own.
+      pointing and calibration at that moment, so they need not be independent, and our own
+      fit shows they are not. We average each transit's CCDs into one measurement, after
+      dropping the deviating ones.
     options:
-      per_ccd:
-        label: Each CCD's measurement on its own
       per_transit:
         label: Each transit's CCD measurements averaged into one
+      per_ccd:
+        label: Each CCD's measurement on its own
+        excluded: >-
+          The CCDs of one transit share part of their error. Fitted one by one, they count it
+          several times and make the orbit look more precise than it is.
+        insights: [ccds_share_errors]
   primary_mass:
     label: The visible star's mass
     rationale: >-
@@ -606,6 +597,23 @@ prior_insights:
       velocities together pin it down.
     evidence:
       - artifact: with_positions_only.companion_mass#positions_only
+  ccds_share_errors:
+    label: The CCDs of one transit share their errors, in our own analysis
+    claim: >-
+      Fitted one CCD at a time, the star's positions needed their errors scaled by 1.12 to
+      match their scatter; averaged per transit, by 1.55. CCDs with independent errors would
+      need the same factor both ways: those of one transit share part of theirs.
+    evidence:
+      - artifact: with_per_ccd.orbit_fit#baseline
+      - artifact: with_per_ccd.orbit_fit#per_transit
+  velocities_alone_loose:
+    label: The velocities alone, in our own analysis
+    claim: >-
+      From Gaia's 16 radial velocities alone, which need no inclination and no distance,
+      the companion's minimum mass came out 48 (28–82) M☉: above any neutron star, but
+      bounded only loosely from below and hardly from above.
+    evidence:
+      - artifact: with_velocities_only.companion_mass#velocities_only
 
 findings:
   heaviest_dark_companion:
@@ -725,15 +733,6 @@ findings:
       - doi: 10.48550/arXiv.2612.04279
         location: {value: page=7}
         quote: {exact: "2620.7 ± 3.5"}
-  velocities_alone:
-    label: The velocities alone
-    claim: >-
-      From Gaia's radial velocities alone, with no inclination and no distance, the
-      companion has at least 48.0 (28.0–81.7) M☉: far heavier than any neutron star, but
-      too loosely bounded to place it relative to the gap.
-    evidence:
-      - artifact: companion_mass#velocities_only
-      - artifact: masses
   likely_heaviest:
     label: Likely heavier than Gaia BH3
     claim: >-

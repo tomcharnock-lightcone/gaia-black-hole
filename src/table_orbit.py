@@ -3,8 +3,9 @@
 Usage:
     python src/table_orbit.py --fit results/baseline/orbit_fit.json --out orbit_parameters.csv
 
-Each row gives the median and the 16th and 84th percentiles of the fit's draws, and the
-half-width of that range as a percentage of the median.
+Each row gives the median of the fit's draws, the bounds of its 1σ range (the draws' 16th
+and 84th percentiles, as -1σ and +1σ), and the range's half-width as a percentage of the
+median.
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ def rows(draws: dict) -> list[dict]:
         x = np.asarray(draws[key]) * scale
         p16, p50, p84 = np.percentile(x, [16, 50, 84])
         out.append({"parameter": name, "unit": unit, "description": description,
-                    "median": f"{p50:.4g}", "p16": f"{p16:.4g}", "p84": f"{p84:.4g}",
+                    "median": f"{p50:.4g}", "-1σ": f"{p16:.4g}", "+1σ": f"{p84:.4g}",
                     "half_width_pct": f"{100 * (p84 - p16) / 2 / abs(p50):.3g}"})
     return out
 

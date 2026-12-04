@@ -107,7 +107,7 @@ def test_wobble(tmp_path):
 def test_mass_gap(tmp_path):
     rows = [f"{route}={RESULTS / u / 'companion_mass.json'}" for route, u in
             [("uncalibrated", "face_value_parallax"), ("calibrated", "calibrated_parallax"),
-             ("orbital", "baseline"), ("velocities_only", "velocities_only")]]
+             ("orbital", "baseline")]]
     pngs = []
     for name in ("a.png", "b.png"):
         run("plot_mass_gap.py", "--black-holes", RESULTS / "dr4_black_holes.csv",
@@ -147,6 +147,7 @@ def test_orbit_parameters_table(tmp_path):
     rows = {r["parameter"]: r for r in csv.DictReader(open(out))}
     assert set(rows) >= {"period", "eccentricity", "a0", "K", "parallax_orbital"}
     assert 2400 < float(rows["period"]["median"]) < 2750
+    assert float(rows["period"]["-1σ"]) < float(rows["period"]["median"]) < float(rows["period"]["+1σ"])
     first = out.read_bytes()
     run("table_orbit.py", "--fit", RESULTS / "baseline/orbit_fit.json", "--out", out)
     assert out.read_bytes() == first
@@ -158,15 +159,17 @@ def test_masses_table(tmp_path):
     run("distances.py", "--fit", RESULTS / "baseline/orbit_fit.json",
         "--catalogue", RESULTS / "star_catalogue.csv", "--out", dist)
     pairs = [("orbital", "baseline"), ("calibrated", "calibrated_parallax"),
-             ("uncalibrated", "face_value_parallax"), ("velocities_only", "velocities_only")]
+             ("uncalibrated", "face_value_parallax")]
     args = [a for route, u in pairs for a in ("--row", f"{route}={RESULTS / u / 'companion_mass.json'}")]
     out = tmp_path / "masses.csv"
     run("table_masses.py", "--distances", dist, *args, "--out", out)
     rows = {r["route"]: r for r in csv.DictReader(open(out))}
-    assert list(rows) == ["orbital", "calibrated", "uncalibrated", "velocities_only"]
-    assert rows["uncalibrated"]["in_gap"] == "yes" and rows["orbital"]["in_gap"] == "no"
-    assert rows["orbital"]["tension_sigma"] == "" and rows["velocities_only"]["kind"] == "minimum"
-    assert 0 <= float(rows["orbital"]["p_heavier_than_bh3"]) <= 1
+    assert list(rows) == ["orbital", "calibrated", "uncalibrated"]
+    for r in rows.values():
+        assert float(r["-1σ"]) < float(r["m2_msun"]) < float(r["+1σ"])
+        assert 0 <= int(r["heavier_than_bh3_pct"]) <= 100
+    assert rows["orbital"]["tension_sigma"] == ""
+    assert float(rows["uncalibrated"]["m2_msun"]) > float(rows["calibrated"]["m2_msun"])
 
 
 def test_ground_comparison(tmp_path):

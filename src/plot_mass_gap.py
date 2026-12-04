@@ -3,7 +3,7 @@
 Usage:
     python src/plot_mass_gap.py --black-holes dr4_black_holes.csv --candidates candidates.csv \
         --row uncalibrated=face_value.json --row calibrated=calibrated.json \
-        --row orbital=baseline.json --row velocities_only=velocities.json --out mass_gap.png
+        --row orbital=baseline.json --out mass_gap.png
 
 Left, for context: Gaia DR4's other black holes, lightest to heaviest. Right, this star,
 from Gaia's data: DR4's binary mass for it (the search's first candidate), then our
@@ -31,7 +31,6 @@ ROUTES = {  # route: (label, colour)
     "uncalibrated": ("ours:\nparallax at\nface value", style.UNCALIBRATED),
     "calibrated": ("ours:\nparallax,\nzero-point\ncorrected", style.CALIBRATED),
     "orbital": ("ours:\nthe orbit's\nown distance", style.ORBITAL),
-    "velocities_only": ("ours:\nvelocities\nalone\n(minimum)", style.MUTED),
 }
 STAR = "4144158418573343744"
 
@@ -100,7 +99,7 @@ def main() -> None:
     ax.spines["bottom"].set_visible(False)
     ax.set_ylabel("Mass of the dark companion (M☉)")
     ax.grid(axis="y")
-    ax.set_title("In the gap only if Gaia's parallax is taken at face value",
+    ax.set_title("The parallax's zero-point moves the companion across the gap's edge",
                  loc="left", pad=14)
     style.save(fig, args.out)
 

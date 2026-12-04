@@ -105,13 +105,14 @@ def test_wobble(tmp_path):
 
 
 def test_mass_gap(tmp_path):
-    masses = [RESULTS / u / "companion_mass.json"
-              for u in ("face_value_parallax", "calibrated_parallax", "baseline")]
+    rows = [f"{route}={RESULTS / u / 'companion_mass.json'}" for route, u in
+            [("uncalibrated", "face_value_parallax"), ("calibrated", "calibrated_parallax"),
+             ("orbital", "baseline"), ("velocities_only", "velocities_only")]]
     pngs = []
     for name in ("a.png", "b.png"):
         run("plot_mass_gap.py", "--black-holes", RESULTS / "dr4_black_holes.csv",
             "--candidates", ROOT / "search/results/baseline/candidates.csv",
-            "--masses", *masses, "--out", tmp_path / name)
+            *[a for r in rows for a in ("--row", r)], "--out", tmp_path / name)
         pngs.append(tmp_path / name)
     with Image.open(pngs[0]) as image:
         assert image.width >= 2000
@@ -156,11 +157,13 @@ def test_masses_table(tmp_path):
     dist = tmp_path / "distances.json"
     run("distances.py", "--fit", RESULTS / "baseline/orbit_fit.json",
         "--catalogue", RESULTS / "star_catalogue.csv", "--out", dist)
-    masses = [RESULTS / u / "companion_mass.json"
-              for u in ("face_value_parallax", "calibrated_parallax", "baseline")]
+    pairs = [("orbital", "baseline"), ("calibrated", "calibrated_parallax"),
+             ("uncalibrated", "face_value_parallax"), ("velocities_only", "velocities_only")]
+    args = [a for route, u in pairs for a in ("--row", f"{route}={RESULTS / u / 'companion_mass.json'}")]
     out = tmp_path / "masses.csv"
-    run("table_masses.py", "--distances", dist, "--masses", *masses, "--out", out)
+    run("table_masses.py", "--distances", dist, *args, "--out", out)
     rows = {r["route"]: r for r in csv.DictReader(open(out))}
-    assert [r for r in rows] == ["orbital", "calibrated", "uncalibrated"]
+    assert list(rows) == ["orbital", "calibrated", "uncalibrated", "velocities_only"]
     assert rows["uncalibrated"]["in_gap"] == "yes" and rows["orbital"]["in_gap"] == "no"
-    assert rows["orbital"]["tension_sigma"] == ""
+    assert rows["orbital"]["tension_sigma"] == "" and rows["velocities_only"]["kind"] == "minimum"
+    assert 0 <= float(rows["orbital"]["p_heavier_than_bh3"]) <= 1

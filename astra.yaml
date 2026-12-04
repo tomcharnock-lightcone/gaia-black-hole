@@ -261,8 +261,9 @@ outputs:
     format: png
     label: Is it in the mass gap?
     description: >-
-      The companion's mass by each of our three distances, beside DR4's two masses for it,
-      among DR4's 26 black holes, against the pair-instability gap.
+      The companion's mass from Gaia's data alone: DR4's binary mass for it, and ours by each
+      distance and from the velocities alone (a minimum), against the pair-instability gap
+      and Gaia BH3, among DR4's other black holes.
     inputs:
       - src_plot_mass_gap
       - src_style
@@ -271,12 +272,15 @@ outputs:
       - companion_mass#face_value_parallax
       - companion_mass#calibrated_parallax
       - companion_mass#baseline
+      - companion_mass#velocities_only
     recipe:
       command: >-
         python {inputs.src_plot_mass_gap} --black-holes {inputs.dr4_black_holes}
         --candidates {inputs.search.candidates#baseline}
-        --masses {inputs.companion_mass#face_value_parallax}
-        {inputs.companion_mass#calibrated_parallax} {inputs.companion_mass#baseline}
+        --row uncalibrated={inputs.companion_mass#face_value_parallax}
+        --row calibrated={inputs.companion_mass#calibrated_parallax}
+        --row orbital={inputs.companion_mass#baseline}
+        --row velocities_only={inputs.companion_mass#velocities_only}
         --out {output}
 
   orbit_animation:
@@ -309,22 +313,29 @@ outputs:
     format: csv
     label: The companion's mass, by route
     description: >-
-      One row per route to the star's distance (orbital: the orbit's own; calibrated:
-      Gaia's parallax with its zero-point correction; uncalibrated: at face value): the
+      One row per route, all from Gaia's data alone (orbital: the orbit's own distance;
+      calibrated: Gaia's parallax with its zero-point correction; uncalibrated: at face
+      value; velocities_only: a minimum mass; positions_only: the positions alone): the
       parallax and distance, the visible star's mass, the companion's mass with its 16th to
-      84th percentile range, whether it lies in the gap, and how far the route's distance is
-      from the orbit's own, in sigma.
+      84th percentile range, whether it lies in the gap, how far the route's distance is
+      from the orbit's own in sigma, and the probability that the companion is heavier than
+      Gaia BH3.
     inputs:
       - src_table_masses
       - distances
-      - companion_mass#face_value_parallax
-      - companion_mass#calibrated_parallax
       - companion_mass#baseline
+      - companion_mass#calibrated_parallax
+      - companion_mass#face_value_parallax
+      - companion_mass#velocities_only
+      - companion_mass#positions_only
     recipe:
       command: >-
         python {inputs.src_table_masses} --distances {inputs.distances}
-        --masses {inputs.companion_mass#face_value_parallax}
-        {inputs.companion_mass#calibrated_parallax} {inputs.companion_mass#baseline}
+        --row orbital={inputs.companion_mass#baseline}
+        --row calibrated={inputs.companion_mass#calibrated_parallax}
+        --row uncalibrated={inputs.companion_mass#face_value_parallax}
+        --row velocities_only={inputs.companion_mass#velocities_only}
+        --row positions_only={inputs.companion_mass#positions_only}
         --out {output}
 
 universes:

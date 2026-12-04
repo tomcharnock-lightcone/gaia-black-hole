@@ -1,0 +1,50 @@
+{
+  "address": "sky_view",
+  "content_hash": "sha256:9760e638e9934f03a36ccd4a64565de40b961a0056f73236b9b5b07f822b1d7b",
+  "generated_by": {
+    "commit": "85678ca6419d975d74764acb009c9a25ff909348",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T14:23:45.099Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:6b1dc5269d67a0da8024295eac1bdc037798ed8e5c1d970cfd67607b923fb492",
+        "entry": "src_plot_sky_view",
+        "size": 4328
+      },
+      {
+        "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
+        "entry": "src_style",
+        "size": 2211
+      },
+      {
+        "content_hash": "sha256:30f99d21d07e5e24e73ae760872a53171073936f3bd65d42deb41e5752cd52f3",
+        "entry": "src_gaia_io",
+        "size": 7109
+      },
+      {
+        "content_hash": "sha256:e92911168f261b0a1d54527c6784014c74a8b8747f16294a7fb955f6b9f25f91",
+        "entry": "star_field",
+        "size": 208770
+      },
+      {
+        "content_hash": "sha256:39be221e85857eb4a9bfe40c8c7dda54e8688ea95b3365c030d9e009963218d2",
+        "entry": "star_windows",
+        "size": 122611
+      },
+      {
+        "content_hash": "sha256:0a1b0ced7724327c310c92dfcb586389151f4d3c6c712f2ebf649819b608741e",
+        "entry": "star_positions",
+        "size": 113001
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T14:23:41.999Z"
+  },
+  "size": 552580,
+  "spec_version": "0.1.0"
+}

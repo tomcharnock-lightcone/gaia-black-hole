@@ -3,4 +3,3 @@ orbital,mass,0.357,2.8,0.8,36.9,32.1,42.9,no,,0.81
 calibrated,mass,0.367,2.73,0.8,34.6,26.7,44.4,no,0.4,0.57
 uncalibrated,mass,0.315,3.17,0.8,53.5,40.8,69.2,yes,1.79,0.95
 velocities_only,minimum,,,0.8,48.0,28.0,81.7,yes,,0.76
-positions_only,mass,0.365,2.74,0.8,260.3,35.0,1050.4,yes,,0.85

@@ -137,3 +137,30 @@ def test_orbit_animation(tmp_path):
     with Image.open(gifs[0]) as image:
         assert image.n_frames == 96 and image.size == (720, 720)
     assert gifs[0].read_bytes() == gifs[1].read_bytes()
+
+
+def test_orbit_parameters_table(tmp_path):
+    import csv
+    out = tmp_path / "orbit.csv"
+    run("table_orbit.py", "--fit", RESULTS / "baseline/orbit_fit.json", "--out", out)
+    rows = {r["parameter"]: r for r in csv.DictReader(open(out))}
+    assert set(rows) >= {"period", "eccentricity", "a0", "K", "parallax_orbital"}
+    assert 2400 < float(rows["period"]["median"]) < 2750
+    first = out.read_bytes()
+    run("table_orbit.py", "--fit", RESULTS / "baseline/orbit_fit.json", "--out", out)
+    assert out.read_bytes() == first
+
+
+def test_masses_table(tmp_path):
+    import csv
+    dist = tmp_path / "distances.json"
+    run("distances.py", "--fit", RESULTS / "baseline/orbit_fit.json",
+        "--catalogue", RESULTS / "star_catalogue.csv", "--out", dist)
+    masses = [RESULTS / u / "companion_mass.json"
+              for u in ("face_value_parallax", "calibrated_parallax", "baseline")]
+    out = tmp_path / "masses.csv"
+    run("table_masses.py", "--distances", dist, "--masses", *masses, "--out", out)
+    rows = {r["route"]: r for r in csv.DictReader(open(out))}
+    assert [r for r in rows] == ["orbital", "calibrated", "uncalibrated"]
+    assert rows["uncalibrated"]["in_gap"] == "yes" and rows["orbital"]["in_gap"] == "no"
+    assert rows["orbital"]["tension_sigma"] == ""

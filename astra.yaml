@@ -54,6 +54,10 @@ inputs:
     path: src/plot_mass_gap.py
   src_animate_orbit:
     path: src/animate_orbit.py
+  src_table_orbit:
+    path: src/table_orbit.py
+  src_table_masses:
+    path: src/table_masses.py
 
 outputs:
   candidate_search:
@@ -287,6 +291,38 @@ outputs:
       command: >-
         python {inputs.src_animate_orbit} --fit {inputs.orbit_fit}
         --mass {inputs.companion_mass} --out {output}
+
+  orbit_parameters:
+    type: table
+    format: csv
+    label: The star's orbit, in numbers
+    description: >-
+      The fitted orbit, one parameter per row: period, eccentricity, the orbit's angular
+      size, inclination, velocity amplitude and the two parallaxes, each with its median,
+      16th to 84th percentile range, and that range's half-width as a percentage.
+    inputs: [src_table_orbit, orbit_fit#baseline]
+    recipe:
+      command: python {inputs.src_table_orbit} --fit {inputs.orbit_fit#baseline} --out {output}
+  masses:
+    type: table
+    format: csv
+    label: The companion's mass, by route
+    description: >-
+      One row per route to the star's distance: the parallax and distance, the visible
+      star's mass, the companion's mass with its 16th to 84th percentile range, whether it
+      lies in the gap, and how far the route's distance is from the orbit's own, in sigma.
+    inputs:
+      - src_table_masses
+      - distances
+      - companion_mass#face_value_parallax
+      - companion_mass#calibrated_parallax
+      - companion_mass#baseline
+    recipe:
+      command: >-
+        python {inputs.src_table_masses} --distances {inputs.distances}
+        --masses {inputs.companion_mass#face_value_parallax}
+        {inputs.companion_mass#calibrated_parallax} {inputs.companion_mass#baseline}
+        --out {output}
 
 universes:
   baseline:

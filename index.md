@@ -78,7 +78,36 @@ percentiles).
 :compact:
 :::
 
+## The mass gap
+
+Theory says a star should not leave a black hole much above 45 solar masses. Above
+that, pair instability blows the heaviest stars apart, or strips them first, and the
+gap's lower edge is robust to the star's composition, mixing and winds
+{astra:cite}`prior_insights.pair_instability_gap`. Black holes are seen inside the gap,
+but where two black holes merge {astra:cite}`prior_insights.gap_black_holes_from_mergers`,
+which is hard to arrange for a companion quietly orbiting a giant. And the heaviest
+stellar black hole known in the Milky Way before DR4, Gaia BH3, has 33 solar masses
+{astra:cite}`prior_insights.heaviest_galactic_black_hole`. A companion of 48 would be
+remarkable:
+
+:::{astra} findings.in_the_mass_gap
+:compact:
+:::
+
+Gaia DR4 has a catalogue of its black holes as well, and our star is in it, as Gaia
+BH15. There its companion has 37 solar masses, below the gap
+{astra:cite}`prior_insights.dr4_black_hole_bh15`. The catalogue gives the visible star
+0.8 solar masses, where the binary masses give it 4.4, a value it finds unreliable
+{astra:cite}`prior_insights.dr4_primary_mass_unreliable`. So DR4 disagrees with itself:
+
+:::{astra} findings.dr4_disagrees_with_itself
+:compact:
+:::
+
 ## Next
 
-Is a dark companion of this mass odd? The next step looks at what is known about black
-holes in this mass range.
+Which mass is right, and why? A companion's mass follows from the size of its orbit and
+the time it takes. Gaia measures the size as an angle on the sky, so it becomes a size
+in kilometres only through the star's distance; and the visible star's own mass enters
+too. The next step weighs the companion ourselves, from Gaia's individual measurements
+of the star, and makes each of those inputs a decision.

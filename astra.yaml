@@ -5,9 +5,11 @@ label: "A dark companion to Gaia DR4 4144158418573343744"
 description: |
   Gaia DR4 estimates the masses of over half a million binary stars. Searching them for
   visible stars that orbit something heavy and dark, the heaviest companion belongs to a red
-  giant, Gaia DR4 4144158418573343744, which the catalogue puts at about 48 solar masses.
-  From Gaia's individual position measurements and radial velocities we fit the orbit
-  ourselves, weigh the unseen companion, and ask whether it can only be a black hole.
+  giant, Gaia DR4 4144158418573343744. DR4's binary masses put it at about 48 solar masses,
+  inside the pair-instability mass gap, where no star should leave a black hole; DR4's
+  black-hole catalogue puts it at 37, below the gap. Which is right? From Gaia's individual
+  position measurements and radial velocities we weigh the unseen companion ourselves, and
+  find which choices decide the answer.
 tags: [gaia, black-hole, astrometry, example]
 
 analyses:
@@ -183,6 +185,73 @@ prior_insights:
       - doi: 10.48550/arXiv.2209.06833
         quote: {exact: "500 times more luminous than the entire system"}
 
+  pair_instability_gap:
+    label: The pair-instability mass gap
+    claim: >-
+      Stars are not expected to leave black holes between about 45 and 130 solar masses:
+      pair instability blows the heaviest stars apart, or strips them first. The gap's lower
+      edge, near 45 solar masses, is robust to the star's metallicity, mixing and winds.
+    evidence:
+      - doi: 10.48550/arXiv.1910.12874
+        quote:
+          exact: >-
+            Theory predicts the existence of a gap in the BH mass distribution because of
+            pair-instability supernova
+      - doi: 10.48550/arXiv.1910.12874
+        quote: {exact: "remarkably robust against variations in the metallicity"}
+      - doi: 10.48550/arXiv.1608.08939
+        quote:
+          exact: >-
+            No black holes between 52 and 133 solar masses are expected from stellar
+            evolution in close binaries
+  heaviest_galactic_black_hole:
+    label: Gaia BH3, the heaviest before DR4
+    claim: >-
+      Before DR4, the heaviest stellar black hole known in the Milky Way was Gaia BH3, at
+      32.70 ± 0.82 solar masses.
+    evidence:
+      - doi: 10.48550/arXiv.2404.10486
+        quote:
+          exact: >-
+            The BH in the Gaia BH3 system is more massive than any other Galactic
+            stellar-origin BH known thus far
+  gap_black_holes_from_mergers:
+    label: Black holes in the gap, from mergers
+    claim: >-
+      Black holes are seen inside the gap where two black holes merge, as GW190521's heavier
+      black hole was; a merger, not a single star's collapse, is one way into the gap.
+    evidence:
+      - doi: 10.48550/arXiv.2009.01075
+        quote:
+          exact: >-
+            We infer that the primary black hole mass lies within the gap produced by
+            (pulsational) pair-instability supernova processes
+  dr4_black_hole_bh15:
+    label: DR4's Gaia BH15
+    claim: >-
+      Gaia DR4's black-hole catalogue lists this star as Gaia BH15, with a black hole of
+      37.4 ± 1.7 solar masses, the most massive of its 26.
+    evidence:
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=8}
+        quote: {exact: "Gaia BH15 likely hosts the most massive BH of the sample"}
+  dr4_primary_mass_unreliable:
+    label: The visible star's mass, 0.8 not 4.4
+    claim: >-
+      The 4.38 solar masses that Gaia's GSP-Phot pipeline gives the visible star rests on a
+      distance it overestimated; from the star's spectral energy distribution the DR4
+      black-hole catalogue finds 0.8 ± 0.1 solar masses instead.
+    evidence:
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=8}
+        quote:
+          exact: >-
+            overestimating the luminosity and temperature, and, consequently, the mass of
+            the primary
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=8}
+        quote: {exact: "the GSP-Phot parameters are unreliable"}
+
 findings:
   heaviest_dark_companion:
     label: The heaviest dark companion
@@ -194,3 +263,35 @@ findings:
     evidence:
       - artifact: candidates#baseline
       - artifact: candidate_search#baseline
+  in_the_mass_gap:
+    label: In the mass gap
+    claim: >-
+      At 48 (39–60) solar masses in DR4's binary masses, the heaviest dark companion sits at
+      the lower edge of the pair-instability gap, and would be half as heavy again as Gaia
+      BH3, the heaviest stellar black hole known in the Milky Way before DR4. If that mass
+      is right, no single star should have left it.
+    evidence:
+      - artifact: candidates#baseline
+      - doi: 10.48550/arXiv.1910.12874
+        quote:
+          exact: >-
+            Theory predicts the existence of a gap in the BH mass distribution because of
+            pair-instability supernova
+      - doi: 10.48550/arXiv.2404.10486
+        quote:
+          exact: >-
+            The BH in the Gaia BH3 system is more massive than any other Galactic
+            stellar-origin BH known thus far
+  dr4_disagrees_with_itself:
+    label: Two masses in DR4
+    claim: >-
+      Gaia DR4 gives two masses for this companion: 48 (39–60) solar masses in its binary
+      masses, inside the gap, with the visible star at 4.38 solar masses; and 37.4 ± 1.7 in
+      its black-hole catalogue, below the gap, with the visible star at 0.8. Which is right
+      turns on the visible star's mass, and on the distance that turns the wobble into a
+      size.
+    evidence:
+      - artifact: candidates#baseline
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=8}
+        quote: {exact: "Gaia BH15 likely hosts the most massive BH of the sample"}

@@ -1,17 +1,17 @@
 {
   "address": "wobble",
-  "content_hash": "sha256:19ffd19da75909cf94a8d6e266f7707fb7f3c177e3de4efb9b32e48cb8d2c221",
+  "content_hash": "sha256:85052646adcc729486c78261e25c4918962da73398619ae6b3cb1d4dcae17372",
   "generated_by": {
-    "commit": "9fd998dda97fcedbb6d136b5f096c7549e7d265a",
+    "commit": "5b92d625a1d79c0d895a484bd70758774042f36e",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T14:27:19.268Z",
+    "finished": "2026-12-04T15:35:43.292Z",
     "inputs": [
       {
-        "content_hash": "sha256:369064a16e103b6153d60e409259c2f15a9eb22f53ac09acdf798aa1e452ab6d",
+        "content_hash": "sha256:42c1f08a6d06df2b4c0dd5da483cb7a185903b4bc317d5035bb29024368ad90e",
         "entry": "src_plot_wobble",
-        "size": 4909
+        "size": 4926
       },
       {
         "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
@@ -43,8 +43,8 @@
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T14:27:18.034Z"
+    "started": "2026-12-04T15:35:42.024Z"
   },
-  "size": 204625,
+  "size": 208650,
   "spec_version": "0.1.0"
 }

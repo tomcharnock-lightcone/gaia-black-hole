@@ -2,11 +2,11 @@
   "address": "companion_mass#baseline",
   "content_hash": "sha256:3822b2b6d17e503fcb24465bdffdb9df79df2b3ec3e40c264aadeb166b10aa7e",
   "generated_by": {
-    "commit": "3797fc66b0865e93fddd20fa7f8b8a67f5aab63c",
+    "commit": "95ce3af1294bbbc4c150ea11a9323880879f16fd",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T14:03:01.358Z",
+    "finished": "2026-12-04T14:22:51.168Z",
     "inputs": [
       {
         "content_hash": "sha256:bf4ae6e3696eaa0cfaff901c7ac3cff032f3391afebbce498a12fcbf409b4dfe",
@@ -19,9 +19,9 @@
         "size": 4615
       },
       {
-        "content_hash": "sha256:5582910091b30bb56de49eea1e1e24beaf62c3a9421d9b1e0e05786f62a5a407",
+        "content_hash": "sha256:30f99d21d07e5e24e73ae760872a53171073936f3bd65d42deb41e5752cd52f3",
         "entry": "src_gaia_io",
-        "size": 5067
+        "size": 7109
       },
       {
         "content_hash": "sha256:9f747447cf5f3d90f71dfd554ac0b6d2243ded247e1aa69ec8ebc22c711c7f5a",
@@ -38,7 +38,7 @@
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T14:03:01.079Z"
+    "started": "2026-12-04T14:22:50.922Z"
   },
   "size": 26276,
   "spec_version": "0.1.0"

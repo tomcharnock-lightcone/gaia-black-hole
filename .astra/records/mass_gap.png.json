@@ -1,17 +1,17 @@
 {
   "address": "mass_gap",
-  "content_hash": "sha256:68fa50bf5a9a7f079f11c1e0d1ee1143d5c90bf93c4c45329a8e03ffed09e0a5",
+  "content_hash": "sha256:abeaa09a8b3bfa98ddb52c92fb2794a649d33a4a22570828787784e9894e6c6d",
   "generated_by": {
-    "commit": "65e0fcef2c764fd1192d5edf96f5d9d5379328fe",
+    "commit": "5599511ae2f4ac99d3cbe6b60a4133460372fd95",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T15:58:02.578Z",
+    "finished": "2026-12-04T16:07:23.681Z",
     "inputs": [
       {
-        "content_hash": "sha256:4d6843b876a9492137af570f1aa4f19c764edbe2dd605dc4c3e3b3782ee2ef3b",
+        "content_hash": "sha256:454ab1543cf385b8d4e6bc0ab8b3678a77b0e97cebd930c816252f5cb895926a",
         "entry": "src_plot_mass_gap",
-        "size": 4984
+        "size": 4901
       },
       {
         "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
@@ -53,8 +53,8 @@
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T15:58:01.122Z"
+    "started": "2026-12-04T16:07:22.236Z"
   },
-  "size": 176308,
+  "size": 170184,
   "spec_version": "0.1.0"
 }

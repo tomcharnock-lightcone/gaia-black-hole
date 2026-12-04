@@ -10,6 +10,9 @@ description: |
   ourselves, weigh the unseen companion, and ask whether it can only be a black hole.
 tags: [gaia, black-hole, astrometry, example]
 
+analyses:
+  first_search: {path: ., commit: 0d055025cc56a9172ceedace3bd6d676ccadd698}  # the search before darkness had to be measured
+
 inputs:
   binary_masses:
     path: data/gaia/binary_masses.csv
@@ -47,14 +50,15 @@ outputs:
     format: csv
     label: Heavy, dark companions
     description: >-
-      The binaries whose unseen companion passes both cuts, heaviest first, with Gaia's
+      The binaries whose unseen companion passes the cuts, heaviest first, with Gaia's
       masses and flux ratio for each.
     inputs: [src_select_candidates, src_cuts, binary_masses]
-    decisions: [heavy_cut, dark_cut]
+    decisions: [heavy_cut, dark_cut, darkness_evidence]
     recipe:
       command: >-
         python {inputs.src_select_candidates} --binaries {inputs.binary_masses}
-        --heavy-cut {decisions.heavy_cut} --dark-cut {decisions.dark_cut} --out {output}
+        --heavy-cut {decisions.heavy_cut} --dark-cut {decisions.dark_cut}
+        --darkness-evidence {decisions.darkness_evidence} --out {output}
   candidate_search:
     type: figure
     format: png
@@ -75,6 +79,7 @@ universes:
     decisions:
       heavy_cut: above_5_msun
       dark_cut: below_0_2
+      darkness_evidence: measured_flux_ratio
 
 decisions:
   heavy_cut:
@@ -100,6 +105,23 @@ decisions:
       below_0_2:
         label: Flux ratio below 0.2 at its 84th percentile
         insights: [flux_ratio_measures_companion_light, heavy_stars_are_bright]
+  darkness_evidence:
+    label: What counts as evidence that the companion is dark
+    rationale: >-
+      Gaia measures a companion's flux ratio only where it combines positions with
+      velocities. For a position-only solution it has none, and records the ratio's bounds
+      as 0 and 0: the companion is assumed dark, and so passes dark_cut whatever it is.
+    options:
+      measured_flux_ratio:
+        label: The flux ratio must have been measured
+        insights: [flux_ratio_needs_velocities, dark_by_assumption]
+      assumed_flux_ratio:
+        label: An assumed flux ratio of 0 counts as dark
+        excluded: >-
+          Our first search allowed it, and found that a third of its dark companions were
+          dark only because Gaia had assumed so. A flux ratio of 0 assumed for a
+          position-only solution is not evidence that the companion gives no light.
+        insights: [flux_ratio_needs_velocities, dark_by_assumption]
 
 prior_insights:
   heaviest_neutron_star:
@@ -132,6 +154,26 @@ prior_insights:
           exact: >-
             The astrometric binaries give access to an astrometric mass function which
             depends on the flux ratio
+  flux_ratio_needs_velocities:
+    label: No flux ratio from positions alone
+    claim: >-
+      For a binary whose orbit Gaia knows from positions alone, the flux ratio is not
+      known, so the masses can only be bounded.
+    evidence:
+      - doi: 10.48550/arXiv.2206.05595
+        location: {value: page=16}
+        quote:
+          exact: >-
+            For Orbital solutions, only upper and lower values can be derived as the flux
+            ratio is not known
+  dark_by_assumption:
+    label: Dark by assumption, in our first search
+    claim: >-
+      In our first search, with dark_cut alone, 32 of the 93 heavy companions had no
+      measured flux ratio: their orbits come from positions alone, and Gaia records the
+      ratio's bounds as 0 and 0. They passed because Gaia assumed them dark.
+    evidence:
+      - artifact: first_search.candidates#baseline
   heavy_stars_are_bright:
     label: Heavy stars are bright
     claim: >-
@@ -140,13 +182,3 @@ prior_insights:
     evidence:
       - doi: 10.48550/arXiv.2209.06833
         quote: {exact: "500 times more luminous than the entire system"}
-
-findings:
-  assumed_darkness:
-    label: Dark by assumption
-    claim: >-
-      Of the 93 heavy companions that pass dark_cut, 32 have no measured flux ratio: their
-      orbits come from positions alone, and Gaia records the ratio's bounds as 0 and 0. They
-      pass because Gaia assumed them dark, not because they were seen to be.
-    evidence:
-      - artifact: candidates#baseline

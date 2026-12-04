@@ -18,8 +18,21 @@ def candidates():
     return select(read_binaries(BINARIES), heavy=5.0, dark=0.2)
 
 
-def test_finds_93_heavy_dark_companions(candidates):
-    assert len(candidates) == 93
+def test_finds_61_heavy_dark_companions(candidates):
+    assert len(candidates) == 61
+
+
+def test_every_candidate_has_a_measured_flux_ratio(candidates):
+    assert all(row["fluxratio"] for row in candidates)
+
+
+def test_assumed_flux_ratios_would_add_32():
+    # Position-only solutions: no flux ratio, bounds recorded as 0 and 0.
+    assumed = select(read_binaries(BINARIES), heavy=5.0, dark=0.2, measured=False)
+    assert len(assumed) == 93
+    added = [row for row in assumed if not row["fluxratio"]]
+    assert len(added) == 32
+    assert {(row["fluxratio_lower"], row["fluxratio_upper"]) for row in added} == {("0.0", "0.0")}
 
 
 def test_every_candidate_passes_both_cuts(candidates):
@@ -40,10 +53,11 @@ def test_stricter_darkness_loses_our_star():
     assert OUR_STAR not in {row["source_id"] for row in stricter}
 
 
-def run_cli(out, heavy="above_5_msun", dark="below_0_2"):
+def run_cli(out, heavy="above_5_msun", dark="below_0_2", evidence="measured_flux_ratio"):
     return subprocess.run(
         [sys.executable, str(ROOT / "src/select_candidates.py"), "--binaries", str(BINARIES),
-         "--heavy-cut", heavy, "--dark-cut", dark, "--out", str(out)],
+         "--heavy-cut", heavy, "--dark-cut", dark, "--darkness-evidence", evidence,
+         "--out", str(out)],
         capture_output=True, text=True,
     )
 

@@ -20,7 +20,8 @@ def run(script, *args):
 def candidates_csv(tmp_path):
     out = tmp_path / "candidates.csv"
     run("select_candidates.py", "--binaries", DATA / "binary_masses.csv",
-        "--heavy-cut", "above_5_msun", "--dark-cut", "below_0_2", "--out", out)
+        "--heavy-cut", "above_5_msun", "--dark-cut", "below_0_2",
+        "--darkness-evidence", "measured_flux_ratio", "--out", out)
     return out
 
 

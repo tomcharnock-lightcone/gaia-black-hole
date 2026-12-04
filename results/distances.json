@@ -1,0 +1,40 @@
+{
+  "distance_kpc": {
+    "calibrated": {
+      "median": 2.7268,
+      "p16": 2.6453,
+      "p84": 2.8104
+    },
+    "orbital": {
+      "median": 2.7988,
+      "p16": 2.6596,
+      "p84": 2.9595
+    },
+    "uncalibrated": {
+      "median": 3.1706,
+      "p16": 3.0609,
+      "p84": 3.2841
+    }
+  },
+  "parallax_mas": {
+    "calibrated": {
+      "median": 0.3667,
+      "p16": 0.3558,
+      "p84": 0.378
+    },
+    "orbital": {
+      "median": 0.3573,
+      "p16": 0.3379,
+      "p84": 0.376
+    },
+    "uncalibrated": {
+      "median": 0.3154,
+      "p16": 0.3045,
+      "p84": 0.3267
+    }
+  },
+  "tension_sigma": {
+    "calibrated_vs_orbital": 0.4,
+    "uncalibrated_vs_orbital": -1.79
+  }
+}

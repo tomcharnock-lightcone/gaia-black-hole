@@ -17,8 +17,8 @@ inputs:
     path: data/gaia/binary_masses.csv
     label: Gaia DR4 binary masses (companion above 1 M☉)
     description: >-
-      The 43,139 binaries in Gaia DR4's nss_masses whose unseen companion is above 1 solar
-      mass even at its 16th percentile, with both masses and the companion's flux ratio.
+      The 43,139 binaries in Gaia DR4's nss_masses whose unseen companion's 1σ range lies
+      above 1 M☉, with both masses and the companion's flux ratio.
       A broad slice: the analysis makes its own cuts.
   binary_mass_counts:
     path: data/gaia/binary_mass_counts.csv
@@ -58,32 +58,34 @@ decisions:
   heavy_cut:
     label: How heavy counts as heavy
     rationale: >-
-      A black hole must outweigh the heaviest neutron stars, about 2.35 solar masses, and
-      black holes are not seen below about 5. We keep companions above 5 solar masses even
-      at their 16th percentile, so that the uncertainty of a mass doesn't let a neutron
-      star through.
+      A black hole must outweigh the heaviest neutron stars, about 2.35 M☉, and black holes
+      are not seen below about 5 M☉. DR4 gives each mass with its 16th and 84th percentiles,
+      its 1σ range, and nothing finer, so we keep companions whose whole 1σ range lies above
+      5 M☉: a mass's uncertainty is then unlikely to let a neutron star through.
     options:
       above_5_msun:
-        label: Companion above 5 M☉ at its 16th percentile
+        label: The companion's 1σ range lies above 5 M☉
         insights: [heaviest_neutron_star, black_hole_lower_mass_gap]
   dark_cut:
     label: How dark counts as dark
     rationale: >-
-      A companion that is an ordinary star adds light, and one this heavy would add a lot.
-      Gaia's flux ratio is the companion's share of the light. We keep systems whose flux
-      ratio is below 0.2 even at its 84th percentile. The value is a judgement: loose
-      enough to allow for Gaia's flux-ratio uncertainty, tight enough that an ordinary
-      star of several solar masses would normally stand out.
+      An ordinary star of 5 M☉ or more would add light comparable to the visible star's, or
+      far more: a flux ratio, the companion's light over the visible star's, near or above 1.
+      For the heavy companions in this slice of DR4, Gaia measures the flux ratio with a 1σ
+      uncertainty of typically 0.04 to 0.14. We keep systems whose whole 1σ range lies below
+      0.2: a dark companion measured that well stays below it, an ordinary star of several
+      M☉ does not.
     options:
       below_0_2:
-        label: Flux ratio below 0.2 at its 84th percentile
+        label: The flux ratio's 1σ range lies below 0.2
         insights: [flux_ratio_measures_companion_light, heavy_stars_are_bright]
   darkness_evidence:
     label: What counts as evidence that the companion is dark
     rationale: >-
       Gaia measures a companion's flux ratio only where it combines positions with
-      velocities. For a position-only solution it has none, and records the ratio's bounds
-      as 0 and 0: the companion is assumed dark, and so passes dark_cut whatever it is.
+      velocities. For an orbit from positions alone it has none, and records the ratio's
+      bounds as 0 and 0: the companion is assumed dark, and so passes the darkness cut
+      whatever it is.
     options:
       measured_flux_ratio:
         label: The flux ratio must have been measured

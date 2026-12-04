@@ -1,0 +1,45 @@
+{
+  "address": "ground_comparison",
+  "content_hash": "sha256:ea1761c8a3c184002df49bd59e1493d22bdd66a19d68c87ac15530758051bbeb",
+  "generated_by": {
+    "commit": "2efaff6681629a72a86e93ebc139ca40ba957447",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T16:22:11.260Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:b6eaaa2e6368811c37c500878517385bc151f32dbdab29515a7c35a5509900d3",
+        "entry": "src_plot_ground_comparison",
+        "size": 4014
+      },
+      {
+        "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
+        "entry": "src_style",
+        "size": 2211
+      },
+      {
+        "content_hash": "sha256:b1bb32f4a463068b446807b2cbba6ed3feedfa36f6b13b921c9703f4aa88ceeb",
+        "entry": "orbit_fit#baseline",
+        "size": 583050
+      },
+      {
+        "content_hash": "sha256:f751a4e97d32377b4043fc258101955c824fc427723907b5238b01c14ad80772",
+        "entry": "companion_mass#baseline",
+        "size": 26294
+      },
+      {
+        "content_hash": "sha256:899bc61a9e56ab29d09d62926f6161eb464cab2ba468797dfddcb65dde785fea",
+        "entry": "dr4_black_holes",
+        "size": 3839
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T16:22:09.595Z"
+  },
+  "size": 145085,
+  "spec_version": "0.1.0"
+}

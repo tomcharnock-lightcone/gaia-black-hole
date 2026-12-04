@@ -26,7 +26,7 @@ FPS = 12
 PLANETS = {"Jupiter": 5.20, "Saturn": 9.54}  # AU
 XLIM, YLIM = (-24.0, 12.0), (-18.0, 18.0)     # AU, the same in every universe, so sizes compare
 ROUTE = {"orbital": (style.ORBITAL, "distance from the orbit itself"),
-         "calibrated": (style.CALIBRATED, "distance from Gaia's calibrated parallax"),
+         "calibrated": (style.CALIBRATED, "distance from Gaia's parallax, zero-point corrected"),
          "uncalibrated": (style.UNCALIBRATED, "distance from Gaia's parallax at face value")}
 
 
@@ -50,10 +50,12 @@ def main() -> None:
     a1, m1, m2 = mass["a1_au"]["median"], mass["m1_msun"]["median"], mass["m2_msun"]["median"]
     if "distance_kpc" in mass:
         colour, route = ROUTE[mass["distance"]]
-        numbers = f"companion {m2:.0f} M☉, star {m1:.1f} M☉, {mass['distance_kpc']['median']:.2f} kpc away"
+        numbers = (f"companion {m2:.0f} ({mass['m2_msun']['p16']:.0f}–{mass['m2_msun']['p84']:.0f}) M☉, "
+                   f"star {m1:.1f} M☉, {mass['distance_kpc']['median']:.2f} kpc away")
     else:   # velocities alone: no inclination, no distance; the smallest orbit and mass
         colour, route = style.TEXT, "from the velocities alone, inclination unknown: the smallest orbit"
-        numbers = f"companion at least {m2:.0f} M☉, star {m1:.1f} M☉"
+        numbers = (f"companion at least {m2:.0f} ({mass['m2_msun']['p16']:.0f}–{mass['m2_msun']['p84']:.0f}) M☉, "
+                   f"star {m1:.1f} M☉")
 
     xs, ys = positions(P, e, a1, N_FRAMES)
     xb, yb = -xs * m1 / m2, -ys * m1 / m2   # the companion, opposite, smaller by M1/M2

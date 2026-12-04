@@ -5,10 +5,11 @@ analysis searches them for a visible star orbiting something heavy and dark, and
 heaviest such companion around a red giant, Gaia DR4 4144158418573343744. DR4's binary
 masses put it inside the pair-instability mass gap, where no star should leave a black hole;
 DR4's black-hole catalogue, which calls the star Gaia BH15, puts it below. We weigh the
-companion ourselves from Gaia's individual position measurements and radial velocities:
-about 37 solar masses, below the gap. Two inputs decide it, the distance that turns the
-star's wobble into a size and the visible star's own mass, and both are decisions of the
-analysis, with the alternatives kept on record.
+companion ourselves from Gaia's individual position measurements and radial velocities, with
+no other data: about 37 M☉, below the gap, and likely the most massive stellar black hole
+known in the Milky Way. Two inputs decide it, the distance that turns the angular size of the
+star's orbit into AU and the visible star's own mass, and both are decisions of the analysis,
+with the alternatives kept on record.
 
 The analysis is written in [ASTRA](https://astra-spec.org) (`astra.yaml`) and run with
 [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli) (`lc`). Its findings,
@@ -22,13 +23,19 @@ with the evidence each rests on, are in `astra.yaml`; the paper is `index.md`.
 - **The top analysis** reads the search by address. It fetches the first candidate's own
   data from the Gaia archive and CDS (`star_catalogue`, `star_positions`,
   `star_velocities`, `star_windows`, `star_field`), fits its orbit (`orbit_fit`), and
-  weighs the companion (`companion_mass`) in three universes:
-  - `baseline`: the visible star's mass from its spectral energy distribution, and the
-    distance from the orbit itself, so that Gaia's parallax calibration doesn't enter;
-  - `calibrated_parallax`: the distance from Gaia's calibrated parallax instead;
-  - `face_value_parallax`: Gaia's parallax taken at face value.
-- **Figures:** `candidate_search`, `sky_view`, `wobble`, `distance_check`, `mass_gap` and
-  `orbit_animation`, each in `results/` (per universe where it has one).
+  weighs the companion (`companion_mass`) in five universes:
+  - `baseline`: positions and velocities together, the visible star's mass from its
+    spectral energy distribution, and the distance from the orbit itself, so that Gaia's
+    parallax and its zero-point correction don't enter;
+  - `calibrated_parallax`: the distance from Gaia's parallax with its zero-point
+    correction instead;
+  - `face_value_parallax`: Gaia's parallax taken at face value;
+  - `velocities_only`: the radial velocities alone, which give a minimum mass with no
+    distance at all;
+  - `positions_only`: the positions alone, which leave the mass unconstrained.
+- **Figures and tables:** `candidate_search`, `sky_view`, `wobble`, `distance_check`,
+  `mass_gap`, `orbit_animation`, `orbit_parameters` and `masses`, each in `results/` (per
+  universe where it has one).
 - **Code** lives in `src/` and `search/src/`, and every file a recipe runs or imports is a
   declared input, so a change to the code marks exactly the results it touches as stale.
 - **History:** the analysis cites two of its own earlier states. Each is declared at a
@@ -64,9 +71,10 @@ output type, which is not in a release yet (December 2026). The paper renders wi
   velocities, sharing period, eccentricity and time of periastron. Its uncertainties are
   the fit's covariance, propagated by Monte Carlo draws; this is not a full Bayesian
   inference.
-- **Gaia's data only.** DR4's own catalogue solution also used ground-based radial
-  velocities, so its uncertainties are tighter than ours; our wobble agrees with DR4's
-  within them.
+- **Gaia's data only.** The analysis asks what Gaia alone can say. DR4's black-hole
+  catalogue also used ground-based radial velocities, which cover more than one orbit and
+  pin the period to 0.13 per cent against our 7; its mass, 37.4 ± 1.7 M☉, agrees with ours
+  and is more precise.
 - **The visible star's mass.** The 0.8 ± 0.1 solar masses from its spectral energy
   distribution is taken from DR4's black-hole catalogue (sect. 4.2), not derived here.
 - **Gaia's windows.** For this star the Gaia archive serves only part of the 2-D CCD

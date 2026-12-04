@@ -116,3 +116,24 @@ def test_mass_gap(tmp_path):
     with Image.open(pngs[0]) as image:
         assert image.width >= 2000
     assert pngs[0].read_bytes() == pngs[1].read_bytes()
+
+
+def test_positions_obey_kepler():
+    import numpy as np
+    from animate_orbit import positions
+    from orbit import eccentric_anomaly
+    P, e, a, n = 7.0, 0.49, 12.3, 96
+    x, y = positions(P, e, a, n)
+    E = eccentric_anomaly(2 * np.pi * np.arange(n) / n, e)
+    assert np.allclose(np.hypot(x, y), a * (1 - e * np.cos(E)), atol=1e-9)
+
+
+def test_orbit_animation(tmp_path):
+    gifs = []
+    for name in ("a.gif", "b.gif"):
+        run("animate_orbit.py", "--fit", RESULTS / "baseline/orbit_fit.json",
+            "--mass", RESULTS / "baseline/companion_mass.json", "--out", tmp_path / name)
+        gifs.append(tmp_path / name)
+    with Image.open(gifs[0]) as image:
+        assert image.n_frames == 96 and image.size == (720, 720)
+    assert gifs[0].read_bytes() == gifs[1].read_bytes()

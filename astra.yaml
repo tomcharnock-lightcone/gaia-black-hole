@@ -51,6 +51,8 @@ inputs:
     path: src/fetch_black_holes.py
   src_plot_mass_gap:
     path: src/plot_mass_gap.py
+  src_animate_orbit:
+    path: src/animate_orbit.py
 
 outputs:
   candidate_search:
@@ -270,6 +272,20 @@ outputs:
         --masses {inputs.companion_mass#face_value_parallax}
         {inputs.companion_mass#calibrated_parallax} {inputs.companion_mass#baseline}
         --out {output}
+
+  orbit_animation:
+    type: figure
+    format: gif
+    label: The orbit, animated
+    description: >-
+      The red giant and its dark companion circling their centre of mass, face-on and to
+      scale against the orbits of Jupiter and Saturn, with this universe's masses and
+      distance: one period in 96 frames.
+    inputs: [src_animate_orbit, src_style, src_orbit, orbit_fit, companion_mass]
+    recipe:
+      command: >-
+        python {inputs.src_animate_orbit} --fit {inputs.orbit_fit}
+        --mass {inputs.companion_mass} --out {output}
 
 universes:
   baseline:

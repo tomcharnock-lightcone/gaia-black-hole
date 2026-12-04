@@ -58,3 +58,5 @@ results/**/wobble.png annex.largefiles=largerthan=2mb
 results/**/dr4_black_holes.csv annex.largefiles=largerthan=100kb
 
 results/**/mass_gap.png annex.largefiles=largerthan=2mb
+
+results/**/orbit_animation.gif annex.largefiles=largerthan=2mb

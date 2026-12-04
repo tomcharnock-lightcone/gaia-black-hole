@@ -49,6 +49,8 @@ inputs:
     path: src/plot_wobble.py
   src_fetch_black_holes:
     path: src/fetch_black_holes.py
+  src_plot_mass_gap:
+    path: src/plot_mass_gap.py
 
 outputs:
   candidate_search:
@@ -244,6 +246,29 @@ outputs:
     recipe:
       command: >-
         python {inputs.src_fetch_black_holes} --archive {inputs.search.src_gaia_archive}
+        --out {output}
+
+  mass_gap:
+    type: figure
+    format: png
+    label: Is it in the mass gap?
+    description: >-
+      The companion's mass by each of our three distances, beside DR4's two masses for it,
+      among DR4's 26 black holes, against the pair-instability gap.
+    inputs:
+      - src_plot_mass_gap
+      - src_style
+      - dr4_black_holes
+      - search.candidates#baseline
+      - companion_mass#face_value_parallax
+      - companion_mass#calibrated_parallax
+      - companion_mass#baseline
+    recipe:
+      command: >-
+        python {inputs.src_plot_mass_gap} --black-holes {inputs.dr4_black_holes}
+        --candidates {inputs.search.candidates#baseline}
+        --masses {inputs.companion_mass#face_value_parallax}
+        {inputs.companion_mass#calibrated_parallax} {inputs.companion_mass#baseline}
         --out {output}
 
 universes:

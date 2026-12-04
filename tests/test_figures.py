@@ -102,3 +102,17 @@ def test_wobble(tmp_path):
     with Image.open(pngs[0]) as image:
         assert image.width >= 1500
     assert pngs[0].read_bytes() == pngs[1].read_bytes()
+
+
+def test_mass_gap(tmp_path):
+    masses = [RESULTS / u / "companion_mass.json"
+              for u in ("face_value_parallax", "calibrated_parallax", "baseline")]
+    pngs = []
+    for name in ("a.png", "b.png"):
+        run("plot_mass_gap.py", "--black-holes", RESULTS / "dr4_black_holes.csv",
+            "--candidates", ROOT / "search/results/baseline/candidates.csv",
+            "--masses", *masses, "--out", tmp_path / name)
+        pngs.append(tmp_path / name)
+    with Image.open(pngs[0]) as image:
+        assert image.width >= 2000
+    assert pngs[0].read_bytes() == pngs[1].read_bytes()

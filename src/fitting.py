@@ -6,9 +6,10 @@ Thiele-Innes constants, the systemic velocity and the velocity amplitude) is sol
 exactly by linear least squares. Four choices are the analysis's decisions:
 
 - fit_data: positions and velocities together, or either alone
-- outliers: which position measurements to drop (DR4 warns of a few grossly deviating ones)
+- outliers: which CCD measurements to drop (DR4 warns of a few grossly deviating ones)
 - noise: how to treat errors that are too small for the scatter
-- measurements: each CCD as its own measurement, or each transit's CCDs averaged
+- measurements: each CCD as its own measurement, or each transit's CCDs averaged into one
+  (after the outliers are dropped)
 
 With one kind of measurement alone, the other's parameters are left out of the fit: from
 velocities alone there is no orbit on the sky, no inclination and no parallax; from
@@ -102,6 +103,11 @@ def _best_nonlinear(pos, vel, fp, fv, P0, e0, tp0):
     return best.x
 
 
+def _subset(pos: Positions, keep) -> Positions:
+    return Positions(*(field[keep] for field in (pos.t_yr, pos.theta_rad, pos.parallax_factor,
+                                                 pos.w_mas, pos.sigma_mas, pos.transit)))
+
+
 def fit_joint(pos: Positions, vel: Velocities, *, P0_yr: float, e0: float, tp0_yr: float,
               outliers: str, noise: str, measurements: str,
               fit_data: str = "positions_and_velocities") -> JointFit:
@@ -109,26 +115,29 @@ def fit_joint(pos: Positions, vel: Velocities, *, P0_yr: float, e0: float, tp0_y
             or fit_data not in FIT_DATA):
         raise ValueError(f"unknown option: {fit_data}, {outliers}, {noise}, {measurements}")
     use_pos, use_vel = FIT_DATA[fit_data]
-    if measurements == "per_transit":
-        pos = per_transit(pos)
     if not use_pos:
-        pos = Positions(*(field[:0] for field in (pos.t_yr, pos.theta_rad, pos.parallax_factor,
-                                                   pos.w_mas, pos.sigma_mas, pos.transit)))
+        pos = _subset(pos, np.zeros(len(pos.w_mas), dtype=bool))
     if not use_vel:
         vel = Velocities(vel.t_yr[:0], vel.rv_kms[:0], vel.sigma_kms[:0])
     active = [0, 1, 2] + (POSITION_PARAMS if use_pos else []) + (VELOCITY_PARAMS if use_vel else [])
     fp = fv = 1.0
     n_clipped = 0
-    for iteration in range(4):
+    inflations = 4
+    if use_pos:
+        # outliers: a first fit to each CCD's measurement, and those far from it dropped once,
+        # before any averaging, so that a deviating CCD does not pull its transit with it
+        nl = _best_nonlinear(pos, vel, fp, fv, P0_yr, e0, tp0_yr)
+        rp = _linear(nl, pos, vel, fp, fv)[2][: len(pos.w_mas)]
+        keep = np.abs(rp) < OUTLIERS[outliers] * np.sqrt(np.mean(rp**2))
+        n_clipped = int(np.sum(~keep))
+        pos = _subset(pos, keep)
+        inflations = 3
+        if measurements == "per_transit":
+            pos = per_transit(pos)
+    for _ in range(inflations):
         nl = _best_nonlinear(pos, vel, fp, fv, P0_yr, e0, tp0_yr)
         lp, lv, res = _linear(nl, pos, vel, fp, fv)
         rp, rv = res[: len(pos.w_mas)], res[len(pos.w_mas):]
-        if iteration == 0 and use_pos:
-            keep = np.abs(rp) < OUTLIERS[outliers] * np.sqrt(np.mean(rp**2))
-            n_clipped = int(np.sum(~keep))
-            pos = Positions(*(field[keep] for field in (pos.t_yr, pos.theta_rad, pos.parallax_factor,
-                                                         pos.w_mas, pos.sigma_mas, pos.transit)))
-            continue
         # inflate_per_dataset: scale each data set's errors until its reduced chi-squared is 1
         if use_pos:
             fp *= np.sqrt(np.sum(rp**2) / (len(rp) - 12))   # 9 linear and 3 orbital parameters

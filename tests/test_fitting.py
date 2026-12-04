@@ -57,10 +57,14 @@ def test_fits_the_star(star):
     assert 0.29 < np.median(d["plx_mas"]) < 0.34
 
 
-def test_per_transit_runs(star):
+def test_per_transit_drops_ccds_before_averaging(star):
     pos, vel, row = star
     fit = fit_joint(pos, vel, **start(row), **{**CHOICES, "measurements": "per_transit"})
+    assert fit.n_clipped == 2           # the two deviating CCD measurements, not their transits
     assert fit.n_positions == 50
+    # CCDs of one transit share errors: averaged, they scatter more than independent ones would
+    per_ccd = fit_joint(pos, vel, **start(row), **CHOICES)
+    assert fit.inflation_positions > 1.3 * per_ccd.inflation_positions
 
 
 def test_orbit_fit_json_is_deterministic(tmp_path):

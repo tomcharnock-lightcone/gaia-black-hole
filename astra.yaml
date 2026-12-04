@@ -395,6 +395,12 @@ universes:
       answer survive it?
     derived_from: baseline
     decisions: {distance: uncalibrated}
+  per_transit:
+    description: >-
+      Baseline with each transit's CCD measurements averaged into one: are the CCDs of one
+      transit independent?
+    derived_from: baseline
+    decisions: {measurements: per_transit}
 
 decisions:
   fit_data:
@@ -442,6 +448,8 @@ decisions:
     options:
       per_ccd:
         label: Each CCD's measurement on its own
+      per_transit:
+        label: Each transit's CCD measurements averaged into one
   primary_mass:
     label: The visible star's mass
     rationale: >-

@@ -2,11 +2,11 @@
   "address": "mass_gap",
   "content_hash": "sha256:abeaa09a8b3bfa98ddb52c92fb2794a649d33a4a22570828787784e9894e6c6d",
   "generated_by": {
-    "commit": "5599511ae2f4ac99d3cbe6b60a4133460372fd95",
+    "commit": "2efaff6681629a72a86e93ebc139ca40ba957447",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T16:07:23.681Z",
+    "finished": "2026-12-04T16:22:11.186Z",
     "inputs": [
       {
         "content_hash": "sha256:454ab1543cf385b8d4e6bc0ab8b3678a77b0e97cebd930c816252f5cb895926a",
@@ -19,9 +19,9 @@
         "size": 2211
       },
       {
-        "content_hash": "sha256:1082ad3a7703f6d7406713d786a3d0f79ead12f7f1d5b8c93468c3e53ef0ee9e",
+        "content_hash": "sha256:899bc61a9e56ab29d09d62926f6161eb464cab2ba468797dfddcb65dde785fea",
         "entry": "dr4_black_holes",
-        "size": 3562
+        "size": 3839
       },
       {
         "content_hash": "sha256:5a5a1d9c1b4a6be5df5d492f77dbf73c25336f18b24630db1ad4f291b21a69f8",
@@ -53,7 +53,7 @@
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T16:07:22.236Z"
+    "started": "2026-12-04T16:22:09.599Z"
   },
   "size": 170184,
   "spec_version": "0.1.0"

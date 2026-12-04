@@ -1,40 +1,40 @@
 {
   "distance_kpc": {
     "calibrated": {
-      "median": 2.7268,
-      "p16": 2.6453,
-      "p84": 2.8104
+      "median": 2.7179,
+      "p16": 2.606,
+      "p84": 2.836
     },
     "orbital": {
-      "median": 2.7988,
-      "p16": 2.6596,
-      "p84": 2.9595
+      "median": 2.8441,
+      "p16": 2.6991,
+      "p84": 3.023
     },
     "uncalibrated": {
-      "median": 3.1706,
-      "p16": 3.0609,
-      "p84": 3.2841
+      "median": 3.1586,
+      "p16": 3.0084,
+      "p84": 3.3191
     }
   },
   "parallax_mas": {
     "calibrated": {
-      "median": 0.3667,
-      "p16": 0.3558,
-      "p84": 0.378
+      "median": 0.3679,
+      "p16": 0.3526,
+      "p84": 0.3837
     },
     "orbital": {
-      "median": 0.3573,
-      "p16": 0.3379,
-      "p84": 0.376
+      "median": 0.3516,
+      "p16": 0.3308,
+      "p84": 0.3705
     },
     "uncalibrated": {
-      "median": 0.3154,
-      "p16": 0.3045,
-      "p84": 0.3267
+      "median": 0.3166,
+      "p16": 0.3013,
+      "p84": 0.3324
     }
   },
   "tension_sigma": {
-    "calibrated_vs_orbital": 0.4,
-    "uncalibrated_vs_orbital": -1.79
+    "calibrated_vs_orbital": 0.64,
+    "uncalibrated_vs_orbital": -1.26
   }
 }

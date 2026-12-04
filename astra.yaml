@@ -459,3 +459,13 @@ findings:
     evidence:
       - artifact: companion_mass#face_value_parallax
       - artifact: companion_mass#calibrated_parallax
+  calibration_confirmed:
+    label: The orbit sides with the calibration
+    claim: >-
+      The orbit gives a distance that uses no parallax at all, and it sides with the
+      calibration: Gaia's calibrated parallax sits 0.4 sigma from it, Gaia's parallax at
+      face value 1.8 sigma. The 53 solar masses in the gap at face value is the parallax
+      offset's doing, not the star's.
+    evidence:
+      - artifact: distances
+      - artifact: distance_check

@@ -79,3 +79,26 @@ def test_sky_view(tmp_path):
     with Image.open(pngs[0]) as image:
         assert image.width >= 2000
     assert pngs[0].read_bytes() == pngs[1].read_bytes()
+
+
+def test_wobble_points_follow_the_orbit():
+    import json
+    import numpy as np
+    from gaia_io import read_positions
+    from plot_wobble import orbit_xy, wobble_points
+    p = json.loads((RESULTS / "baseline/orbit_fit.json").read_text())["parameters"]
+    t, theta, east, north = wobble_points(read_positions(RESULTS / "star_positions.csv"), p)
+    assert len(t) == 50
+    x, y = orbit_xy(t, p)
+    assert np.median(np.hypot(east - x, north - y)) < 0.3   # mas: each pass sits on its orbit
+
+
+def test_wobble(tmp_path):
+    pngs = []
+    for name in ("a.png", "b.png"):
+        run("plot_wobble.py", "--positions", RESULTS / "star_positions.csv",
+            "--fit", RESULTS / "baseline/orbit_fit.json", "--out", tmp_path / name)
+        pngs.append(tmp_path / name)
+    with Image.open(pngs[0]) as image:
+        assert image.width >= 1500
+    assert pngs[0].read_bytes() == pngs[1].read_bytes()

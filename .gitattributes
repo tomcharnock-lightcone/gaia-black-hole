@@ -52,3 +52,5 @@ results/**/distances.json annex.largefiles=largerthan=2mb
 results/**/distance_check.png annex.largefiles=largerthan=2mb
 
 results/**/sky_view.jpg annex.largefiles=largerthan=2mb
+
+results/**/wobble.png annex.largefiles=largerthan=2mb

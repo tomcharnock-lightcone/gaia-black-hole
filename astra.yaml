@@ -45,6 +45,8 @@ inputs:
     path: src/plot_distance_check.py
   src_plot_sky_view:
     path: src/plot_sky_view.py
+  src_plot_wobble:
+    path: src/plot_wobble.py
 
 outputs:
   candidate_search:
@@ -215,6 +217,19 @@ outputs:
       command: >-
         python {inputs.src_plot_sky_view} --field {inputs.star_field}
         --windows {inputs.star_windows} --positions {inputs.star_positions} --out {output}
+
+  wobble:
+    type: figure
+    format: png
+    label: The wobble
+    description: >-
+      The star's orbit on the sky, once its drift and parallax are taken away, with each of
+      Gaia's passes drawn as a line across its scan, and the part of the orbit Gaia covered.
+    inputs: [src_plot_wobble, src_style, src_gaia_io, src_orbit, star_positions, orbit_fit#baseline]
+    recipe:
+      command: >-
+        python {inputs.src_plot_wobble} --positions {inputs.star_positions}
+        --fit {inputs.orbit_fit#baseline} --out {output}
 
 universes:
   baseline:

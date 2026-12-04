@@ -1,0 +1,35 @@
+{
+  "address": "star_field",
+  "content_hash": "sha256:e92911168f261b0a1d54527c6784014c74a8b8747f16294a7fb955f6b9f25f91",
+  "generated_by": {
+    "commit": "a5b7b66e2ac7c9a340b98d86cc03c906e9de722a",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T13:41:29.952Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:f4723daa9a9166f22714c9f89839beed718c414c6e781fcc05927236214118d8",
+        "entry": "src_fetch_star",
+        "size": 4783
+      },
+      {
+        "content_hash": "sha256:b4c56a505253478c3ceabf0225ef070bc74c9664f2fcd49ff5e3c77cb6a427f3",
+        "entry": "search.src_gaia_archive",
+        "size": 4293
+      },
+      {
+        "content_hash": "sha256:063707fa8598dd8de55dce8eca7d460525c5ef26e601c88dca234a3afdf902ec",
+        "entry": "star_catalogue",
+        "size": 853
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T13:41:28.710Z"
+  },
+  "size": 208770,
+  "spec_version": "0.1.0"
+}

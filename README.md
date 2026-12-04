@@ -23,7 +23,7 @@ with the evidence each rests on, are in `astra.yaml`; the paper is `index.md`.
 - **The top analysis** reads the search by address. It fetches the first candidate's own
   data from the Gaia archive and CDS (`star_catalogue`, `star_positions`,
   `star_velocities`, `star_windows`, `star_field`), fits its orbit (`orbit_fit`), and
-  weighs the companion (`companion_mass`) in five universes:
+  weighs the companion (`companion_mass`) in four universes:
   - `baseline`: positions and velocities together, the visible star's mass from its
     spectral energy distribution, and the distance from the orbit itself, so that Gaia's
     parallax and its zero-point correction don't enter;
@@ -31,8 +31,10 @@ with the evidence each rests on, are in `astra.yaml`; the paper is `index.md`.
     correction instead;
   - `face_value_parallax`: Gaia's parallax taken at face value;
   - `velocities_only`: the radial velocities alone, which give a minimum mass with no
-    distance at all;
-  - `positions_only`: the positions alone, which leave the mass unconstrained.
+    distance at all.
+
+  The positions alone were tried too, and excluded: they left the mass unconstrained (the
+  analysis cites that result at its commit, `with_positions_only`).
 - **Figures and tables:** `candidate_search`, `sky_view`, `wobble`, `distance_check`,
   `mass_gap`, `orbit_animation`, `orbit_parameters` and `masses`, each in `results/` (per
   universe where it has one).

@@ -194,7 +194,8 @@ all: at least
 far heavier than any neutron star but too loose to place against the gap
 ({astra}`the velocities alone <findings.velocities_alone>`). The positions alone, which
 cover less than one orbit, leave the mass unconstrained
-({astra}`the positions alone <findings.positions_alone>`). Together they pin it down.
+({astra}`the positions alone <prior_insights.positions_alone_fail>`), so we fit both together.
+Together they pin it down.
 
 ## Discussion
 

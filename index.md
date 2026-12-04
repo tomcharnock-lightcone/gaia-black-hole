@@ -1,5 +1,5 @@
 ---
-title: The Milky Way's most massive stellar black hole, from Gaia's data alone, and the pair-instability mass gap
+title: The Milky Way's most massive stellar black hole, weighed with Gaia, and the pair-instability mass gap
 ---
 
 +++ {"part": "abstract"}
@@ -9,8 +9,8 @@ no measurable light orbits a red giant, Gaia DR4 4144158418573343744 (Gaia BH15)
 table of binary masses puts it at
 {astra:value col=m2 where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$, inside the
 pair-instability mass gap, where stars are not expected to leave black holes. We fit the
-star's orbit to Gaia's own position measurements and radial velocities, and use no other
-data. With the distance taken from the orbit itself, the companion has
+star's orbit to Gaia's position measurements and radial velocities. With the distance taken
+from the orbit itself, the companion has
 {astra:value col=m2_msun where="route=orbital" sig=3}`outputs.masses`$\,M_\odot$: likely the
 most massive stellar black hole known in the Milky Way, heavier than Gaia BH3 with
 probability {astra:value col=p_heavier_than_bh3 where="route=orbital" sig=2}`outputs.masses`,
@@ -45,8 +45,8 @@ are found inside the gap where two black holes have merged
 companion quietly orbiting a star. The heaviest stellar black hole known in the Milky Way
 before DR4, Gaia BH3, has 33$\,M_\odot$ {astra:cite}`prior_insights.heaviest_galactic_black_hole`.
 
-We search DR4's binary masses for heavy, dark companions, and weigh the heaviest ourselves,
-asking what Gaia's data alone can say about it.
+We search DR4's binary masses for heavy, dark companions, and weigh the heaviest ourselves
+from Gaia's measurements of the star.
 
 ## Selecting black-hole candidates
 
@@ -202,8 +202,8 @@ cover less than one orbit, leave the mass unconstrained
 :label: fig-gap
 :::
 
-From Gaia's data alone, DR4's binary masses and our fit share their measurements, so the
-difference between their masses comes from the two inputs. With the photometric
+DR4's binary masses and our fit rest on the same Gaia measurements, so the difference
+between their masses comes from the two inputs. With the photometric
 pipeline's mass for the visible star, the companion is pushed up towards the gap; with
 Gaia's parallax at face value, the star sits further away, its orbit is larger, and the
 companion lands in the gap. With the visible star's mass from its spectral energy
@@ -237,7 +237,7 @@ parallax at face value (right).
 
 ## Conclusion
 
-From Gaia's data alone, Gaia DR4 4144158418573343744, Gaia BH15, holds a dark companion of
+Gaia DR4 4144158418573343744, Gaia BH15, holds a dark companion of
 {astra:value col=m2_msun where="route=orbital" sig=2}`outputs.masses`$\,M_\odot$: likely the
 most massive stellar black hole known in the Milky Way, and below the pair-instability gap
 ({astra}`conclusion <findings.conclusion>`). It enters the gap only through Gaia's parallax

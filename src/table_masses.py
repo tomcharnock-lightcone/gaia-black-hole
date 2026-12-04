@@ -1,4 +1,4 @@
-"""Table: the companion's mass by each route, one route per row, from Gaia's data alone.
+"""Table: the companion's mass by each route, one route per row.
 
 Usage:
     python src/table_masses.py --distances distances.json \

@@ -1,4 +1,4 @@
-"""Figure: the companion's mass from Gaia's data alone, against the mass gap.
+"""Figure: the companion's mass, by each route, against the mass gap.
 
 Usage:
     python src/plot_mass_gap.py --black-holes dr4_black_holes.csv --candidates candidates.csv \
@@ -6,7 +6,7 @@ Usage:
         --row orbital=baseline.json --row velocities_only=velocities.json --out mass_gap.png
 
 Left, for context: Gaia DR4's other black holes, lightest to heaviest. Right, this star,
-from Gaia's data alone: DR4's binary mass for it (the search's first candidate), then our
+from Gaia's data: DR4's binary mass for it (the search's first candidate), then our
 mass by each route, as the distribution of its draws. A line marks Gaia BH3, the heaviest
 stellar black hole known in the Milky Way before DR4.
 """
@@ -73,7 +73,7 @@ def main() -> None:
     ax.text((len(holes) - 1) * STEP_HOLES / 2, -9, f"Gaia DR4's other {len(holes)} black holes,\n"
             "lightest to heaviest", ha="center", color=style.MUTED, fontsize=13)
 
-    # This star, from Gaia's data alone
+    # This star
     x0 = len(holes) * STEP_HOLES + 2.0
     m, lo, hi = (float(first[k]) for k in ("m2", "m2_lower", "m2_upper"))
     ax.errorbar(x0, m, yerr=[[m - lo], [hi - m]], fmt="D", ms=9, mfc="none", mec=style.TEXT,
@@ -92,7 +92,7 @@ def main() -> None:
         ax.plot([x - 0.55, x + 0.55], [med, med], color=style.TEXT, lw=2)
         ax.text(x, -3, label, ha="center", va="top", fontsize=12, color=style.TEXT)
     centre = x0 + STEP_STAR * len(rows) / 2
-    ax.text(centre, -21, "this star, from Gaia's data alone", ha="center", color=style.MUTED, fontsize=13)
+    ax.text(centre, -21, "this star", ha="center", color=style.MUTED, fontsize=13)
 
     ax.set_xlim(-0.8, x0 + STEP_STAR * len(rows) + 1.5)
     ax.set_ylim(0, 90)
@@ -100,7 +100,7 @@ def main() -> None:
     ax.spines["bottom"].set_visible(False)
     ax.set_ylabel("Mass of the dark companion (M☉)")
     ax.grid(axis="y")
-    ax.set_title("From Gaia's data alone: in the gap only if the parallax is taken at face value",
+    ax.set_title("In the gap only if Gaia's parallax is taken at face value",
                  loc="left", pad=14)
     style.save(fig, args.out)
 

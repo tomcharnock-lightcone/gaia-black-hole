@@ -5,8 +5,8 @@ analysis searches them for a visible star orbiting something heavy and dark, and
 heaviest such companion around a red giant, Gaia DR4 4144158418573343744. DR4's binary
 masses put it inside the pair-instability mass gap, where no star should leave a black hole;
 DR4's black-hole catalogue, which calls the star Gaia BH15, puts it below. We weigh the
-companion ourselves from Gaia's individual position measurements and radial velocities, with
-no other data: about 37 M☉, below the gap, and likely the most massive stellar black hole
+companion ourselves from Gaia's individual position measurements and radial velocities:
+about 37 M☉, below the gap, and likely the most massive stellar black hole
 known in the Milky Way. Two inputs decide it, the distance that turns the angular size of the
 star's orbit into AU and the visible star's own mass, and both are decisions of the analysis,
 with the alternatives kept on record.
@@ -71,7 +71,7 @@ output type, which is not in a release yet (December 2026). The paper renders wi
   velocities, sharing period, eccentricity and time of periastron. Its uncertainties are
   the fit's covariance, propagated by Monte Carlo draws; this is not a full Bayesian
   inference.
-- **Gaia's data only.** The analysis asks what Gaia alone can say. DR4's black-hole
+- **Gaia's data.** The analysis weighs the companion with Gaia's measurements. DR4's black-hole
   catalogue also used ground-based radial velocities, which cover more than one orbit and
   pin the period to 0.13 per cent against our 7; its mass, 37.4 ± 1.7 M☉, agrees with ours
   and is more precise.

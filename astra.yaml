@@ -261,7 +261,7 @@ outputs:
     format: png
     label: Is it in the mass gap?
     description: >-
-      The companion's mass from Gaia's data alone: DR4's binary mass for it, and ours by each
+      The companion's mass from Gaia's data: DR4's binary mass for it, and ours by each
       distance and from the velocities alone (a minimum), against the pair-instability gap
       and Gaia BH3, among DR4's other black holes.
     inputs:
@@ -313,7 +313,7 @@ outputs:
     format: csv
     label: The companion's mass, by route
     description: >-
-      One row per route, all from Gaia's data alone (orbital: the orbit's own distance;
+      One row per route (orbital: the orbit's own distance;
       calibrated: Gaia's parallax with its zero-point correction; uncalibrated: at face
       value; velocities_only: a minimum mass; positions_only: the positions alone): the
       parallax and distance, the visible star's mass, the companion's mass with its 16th to
@@ -659,7 +659,7 @@ findings:
   conclusion:
     label: Likely the Milky Way's most massive stellar black hole, below the gap
     claim: >-
-      From Gaia's data alone, Gaia DR4 4144158418573343744, Gaia BH15, holds a dark
+      From Gaia's data, Gaia DR4 4144158418573343744, Gaia BH15, holds a dark
       companion of 36.9 (32.1–42.9) M☉: likely the most massive stellar black hole known in
       the Milky Way, heavier than Gaia BH3 with probability 0.81, and below the
       pair-instability gap. It enters the gap only through Gaia's parallax taken at face
@@ -678,7 +678,7 @@ findings:
     label: Why our mass is less precise than DR4's
     claim: >-
       By the orbit's own distance our companion has 36.9 (32.1–42.9) M☉, against DR4's
-      37.4 ± 1.7 M☉: the same mass, less precisely. Gaia alone covers less than one orbit, so
+      37.4 ± 1.7 M☉: the same mass, less precisely. Gaia's five years cover less than one orbit, so
       our period, 2569 (2397–2749) days, is uncertain by 7 per cent, against DR4's 0.13 per
       cent with ground-based velocities added; and by the orbit's own distance the mass
       rests on the period and the velocity amplitude.
@@ -709,7 +709,7 @@ findings:
   likely_heaviest:
     label: Likely heavier than Gaia BH3
     claim: >-
-      From Gaia's data alone, by the orbit's own distance, the companion is heavier than
+      By the orbit's own distance, the companion is heavier than
       Gaia BH3 (32.7 M☉), the heaviest stellar black hole known in the Milky Way before
       DR4, with probability 0.81.
     evidence:

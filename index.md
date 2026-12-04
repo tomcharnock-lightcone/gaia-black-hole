@@ -267,3 +267,7 @@ Gaia's mission, pinning the period to 2620.7 ± 3.5 days
 {astra:cite}`prior_insights.dr4_black_hole_bh15`: the same mass as ours, more precisely
 ({astra}`why ours is wider <findings.why_ours_is_wider>`), and heavier than Gaia BH3 beyond
 doubt.
+
+:::{astra} outputs.ground_comparison
+:label: fig-ground
+:::

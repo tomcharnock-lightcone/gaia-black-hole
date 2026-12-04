@@ -67,19 +67,19 @@ def main() -> None:
     fine = np.linspace(p_dr4 - 6 * p_err, p_dr4 + 6 * p_err, 200)
     ax_p.plot(np.r_[grid[0], fine, grid[-1]], np.r_[0, normal(fine, p_dr4, p_err), 0], color=style.TEXT,
               lw=2, label="DR4 black-hole catalogue:\nwith ground-based velocities")
-    ax_p.set(xlabel="Orbital period (days)", yticks=[], ylim=(0, 1.08))
+    ax_p.set(xlabel="Orbital period (days)", yticks=[], ylim=(0, 1.45))
     ax_p.set_title("The period", loc="left")
     ax_p.legend(loc="upper left", frameon=False, fontsize=12)
 
     grid = np.linspace(15, 75, 800)
     ax_m.axvspan(GAP_EDGE, grid[-1], color=GAP_COLOUR, alpha=0.14, lw=0)
-    ax_m.text(GAP_EDGE + 1, 1.0, "pair-instability\ngap", color=GAP_COLOUR, fontsize=12, va="top")
+    ax_m.text(GAP_EDGE + 1, 1.38, "pair-instability\ngap", color=GAP_COLOUR, fontsize=12, va="top")
     ax_m.axvspan(BH3[0] - BH3[1], BH3[0] + BH3[1], color=style.MUTED, alpha=0.3, lw=0)
-    ax_m.text(BH3[0] - BH3[1] - 0.5, 1.0, "Gaia BH3", color=style.MUTED, fontsize=12, ha="right", va="top")
+    ax_m.text(BH3[0] - BH3[1] - 0.5, 1.38, "Gaia BH3", color=style.MUTED, fontsize=12, ha="right", va="top")
     ax_m.fill_between(grid, density(mass, grid), color=style.ORBITAL, alpha=0.45, lw=0)
     ax_m.plot(grid, density(mass, grid), color=style.ORBITAL, lw=2)
     ax_m.plot(grid, normal(grid, m_dr4, m_err), color=style.TEXT, lw=2)
-    ax_m.set(xlabel="Mass of the dark companion (M☉)", yticks=[], ylim=(0, 1.08), xlim=(grid[0], grid[-1]))
+    ax_m.set(xlabel="Mass of the dark companion (M☉)", yticks=[], ylim=(0, 1.45), xlim=(grid[0], grid[-1]))
     ax_m.set_title("The companion's mass", loc="left")
 
     fig.suptitle("With ground-based velocities: the same orbit and mass, more precisely",

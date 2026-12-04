@@ -30,3 +30,68 @@ inputs:
   src_gaia_archive:
     path: src/gaia_archive.py
     description: Patient downloads from the Gaia archive and CDS, with retries.
+
+decisions:
+  heavy_cut:
+    label: How heavy counts as heavy
+    rationale: >-
+      A black hole must outweigh the heaviest neutron stars, about 2.35 solar masses, and
+      black holes are not seen below about 5. We keep companions above 5 solar masses even
+      at their 16th percentile, so that the uncertainty of a mass doesn't let a neutron
+      star through.
+    options:
+      above_5_msun:
+        label: Companion above 5 M☉ at its 16th percentile
+        insights: [heaviest_neutron_star, black_hole_lower_mass_gap]
+  dark_cut:
+    label: How dark counts as dark
+    rationale: >-
+      A companion that is an ordinary star adds light, and one this heavy would add a lot.
+      Gaia's flux ratio is the companion's share of the light. We keep systems whose flux
+      ratio is below 0.2 even at its 84th percentile. The value is a judgement: loose
+      enough to allow for Gaia's flux-ratio uncertainty, tight enough that an ordinary
+      star of several solar masses would normally stand out.
+    options:
+      below_0_2:
+        label: Flux ratio below 0.2 at its 84th percentile
+        insights: [flux_ratio_measures_companion_light, heavy_stars_are_bright]
+
+prior_insights:
+  heaviest_neutron_star:
+    label: Heaviest neutron star
+    claim: The heaviest well-measured neutron star, PSR J0952-0607, has 2.35 ± 0.17 solar masses.
+    evidence:
+      - doi: 10.3847/2041-8213/ac8007
+        quote: {exact: "the largest well-measured mass found to date"}
+  black_hole_lower_mass_gap:
+    label: No black holes below about 5 M☉
+    claim: >-
+      Black holes are not seen between about 2 and 5 solar masses: their mass distribution
+      starts above about 4.3 solar masses, leaving a gap above the heaviest neutron stars.
+    evidence:
+      - doi: 10.1088/0004-637X/725/2/1918
+        quote: {exact: "absence of black holes in the 2-5 solar mass range"}
+      - doi: 10.1088/0004-637X/741/2/103
+        quote:
+          exact: >-
+            strong evidence of a gap between the maximum neutron star mass and the lower
+            bound on black hole masses
+  flux_ratio_measures_companion_light:
+    label: Gaia's flux ratio
+    claim: >-
+      Gaia's binary-mass tables give the flux ratio, the companion's light over the visible
+      star's; near zero, the companion adds no light.
+    evidence:
+      - doi: 10.1051/0004-6361/202243782
+        quote:
+          exact: >-
+            The astrometric binaries give access to an astrometric mass function which
+            depends on the flux ratio
+  heavy_stars_are_bright:
+    label: Heavy stars are bright
+    claim: >-
+      An ordinary star of 5 solar masses is hundreds of times more luminous than a Sun-like
+      star, so a heavy companion that adds no light is not an ordinary star.
+    evidence:
+      - doi: 10.1093/mnras/stac3140
+        quote: {exact: "500 times more luminous than the entire system"}

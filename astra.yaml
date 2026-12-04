@@ -182,3 +182,15 @@ prior_insights:
     evidence:
       - doi: 10.48550/arXiv.2209.06833
         quote: {exact: "500 times more luminous than the entire system"}
+
+findings:
+  heaviest_dark_companion:
+    label: The heaviest dark companion
+    claim: >-
+      Of 558,610 binaries in Gaia DR4, 61 hold a companion that is heavy (above 5 solar
+      masses at its 16th percentile) and measured to be dark (flux ratio below 0.2 at its
+      84th percentile). The heaviest, 48 (39–60) solar masses, orbits the red giant Gaia DR4
+      4144158418573343744; the next is 33 solar masses.
+    evidence:
+      - artifact: candidates#baseline
+      - artifact: candidate_search#baseline

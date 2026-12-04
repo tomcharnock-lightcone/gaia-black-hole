@@ -1,8 +1,8 @@
-parameter,unit,description,median,p16,p84,half_width_pct
-period,d,orbital period,2569,2397,2749,6.86
-eccentricity,,eccentricity,0.4861,0.4595,0.512,5.4
-a0,mas,semi-major axis of the star's orbit on the sky,4.321,3.781,4.9,12.9
-inclination,deg,inclination of the orbit,103.1,102.4,103.9,0.701
-K,km/s,semi-amplitude of the star's radial velocity,56.99,55.84,58.25,2.11
-parallax,mas,"Gaia's parallax, as fitted",0.3154,0.3045,0.3267,3.52
-parallax_orbital,mas,the parallax the orbit itself gives,0.3573,0.3379,0.376,5.33
+parameter,unit,description,median,-1σ,+1σ,half_width_pct
+period,d,orbital period,2590,2370,2823,8.75
+eccentricity,,eccentricity,0.4747,0.4413,0.506,6.81
+a0,mas,semi-major axis of the star's orbit on the sky,4.365,3.688,5.065,15.8
+inclination,deg,inclination of the orbit,103.3,102.4,104.3,0.92
+K,km/s,semi-amplitude of the star's radial velocity,57.4,55.85,59.13,2.85
+parallax,mas,"Gaia's parallax, as fitted",0.3166,0.3013,0.3324,4.91
+parallax_orbital,mas,the parallax the orbit itself gives,0.3516,0.3308,0.3705,5.65

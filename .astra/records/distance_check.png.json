@@ -1,0 +1,50 @@
+{
+  "address": "distance_check",
+  "content_hash": "sha256:9cf5d3051218f457b9c2b25f9496364ba0d87fb8c88d60bf868e01bcdc3756e5",
+  "generated_by": {
+    "commit": "a1da9795ff21eca47564ebfb44c2190da28eaaf9",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T14:11:34.572Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:12ad3610f22e96c1fcff1d5d91de10932c75471ec914cfea13aab1aa0e607748",
+        "entry": "src_plot_distance_check",
+        "size": 2953
+      },
+      {
+        "content_hash": "sha256:a410ff9acf080d830e9e2746504c097f89ff766651525a75315169bdc281ffce",
+        "entry": "src_style",
+        "size": 2046
+      },
+      {
+        "content_hash": "sha256:86a66859c9f7f6e1986bcf72fffc9f5247ff324a651f12b1b67686ba9b36de13",
+        "entry": "distances",
+        "size": 696
+      },
+      {
+        "content_hash": "sha256:9e328f8c006a367cc2ecdf93f440e35c9623408ce9ee9703f32b6d929e8f7352",
+        "entry": "companion_mass#face_value_parallax",
+        "size": 26274
+      },
+      {
+        "content_hash": "sha256:66b22810123cadf6ff2965b9d5689939e0bb723e374d8569aca6835777af2e6f",
+        "entry": "companion_mass#calibrated_parallax",
+        "size": 26255
+      },
+      {
+        "content_hash": "sha256:3822b2b6d17e503fcb24465bdffdb9df79df2b3ec3e40c264aadeb166b10aa7e",
+        "entry": "companion_mass#baseline",
+        "size": 26276
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T14:11:33.477Z"
+  },
+  "size": 121606,
+  "spec_version": "0.1.0"
+}

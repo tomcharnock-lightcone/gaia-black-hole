@@ -14,6 +14,7 @@ tags: [gaia, black-hole, astrometry, example]
 
 analyses:
   search: {path: search}
+  with_gsp_phot: {path: ., commit: 9fbb2849d5b4f92ae13620ad3fc0633a7eb2440f}  # the analysis while GSP-Phot's mass was still an option
 
 inputs:
   src_style:
@@ -178,12 +179,6 @@ universes:
       measurements: per_ccd
       primary_mass: sed
       distance: orbital
-  gsp_phot_mass:
-    description: >-
-      Baseline with the visible star's mass from GSP-Phot, the route behind DR4's binary
-      masses, which put the companion in the gap.
-    derived_from: baseline
-    decisions: {primary_mass: gsp_phot}
   calibrated_parallax:
     description: >-
       Baseline with the distance from Gaia's calibrated parallax: a second distance,
@@ -233,6 +228,11 @@ decisions:
       gsp_phot:
         label: From Gaia's GSP-Phot, as in DR4's binary masses
         description: 4.38 solar masses (16th to 84th percentile 4.19 to 4.56), from nss_masses.
+        excluded: >-
+          GSP-Phot overestimated this star's distance, and so its luminosity and mass, as
+          DR4's black-hole catalogue finds. Our own universe with it showed that it is the
+          route to the 48 solar masses that first put the companion in the gap.
+        insights: [dr4_primary_mass_unreliable, gsp_phot_route]
       sed:
         label: From the star's spectral energy distribution, as in DR4's black-hole catalogue
         description: 0.8 ± 0.1 solar masses.
@@ -339,6 +339,15 @@ prior_insights:
             The parallax bias is found to depend in a non-trivial way on (at least) the
             magnitude, colour, and ecliptic latitude of the source
 
+  gsp_phot_route:
+    label: The route to 48, in our own analysis
+    claim: >-
+      With GSP-Phot's 4.37 (4.19–4.56) solar masses for the visible star, our analysis gave
+      the companion 43.0 (38.0–49.1) solar masses, close to the 48 (39–60) of DR4's binary
+      masses: GSP-Phot's stellar mass is the route to the 48 that put it in the gap.
+    evidence:
+      - artifact: with_gsp_phot.companion_mass#gsp_phot_mass
+
 findings:
   heaviest_dark_companion:
     label: The heaviest dark companion
@@ -413,15 +422,3 @@ findings:
     evidence:
       - artifact: companion_mass#face_value_parallax
       - artifact: companion_mass#calibrated_parallax
-  gsp_phot_route:
-    label: The route to 48
-    claim: >-
-      With GSP-Phot's 4.37 (4.19–4.56) solar masses for the visible star, the companion has
-      43.0 (38.0–49.1) solar masses, close to the 48 (39–60) of DR4's binary masses. That
-      route rests on a stellar mass that DR4's black-hole catalogue finds unreliable.
-    evidence:
-      - artifact: companion_mass#gsp_phot_mass
-      - artifact: search.candidates#baseline
-      - doi: 10.48550/arXiv.2612.04279
-        location: {value: page=8}
-        quote: {exact: "the GSP-Phot parameters are unreliable"}

@@ -21,6 +21,9 @@ inputs:
     description: Colours, type and saving shared by every figure.
   src_plot_candidate_search:
     path: src/plot_candidate_search.py
+  src_fetch_star:
+    path: src/fetch_star.py
+    description: Fetches one Gaia DR4 product, or a survey image, for the search's first candidate.
 
 outputs:
   candidate_search:
@@ -42,6 +45,70 @@ outputs:
         python {inputs.src_plot_candidate_search} --candidates {inputs.search.candidates}
         --counts {inputs.search.binary_mass_counts} --cuts {inputs.search.src_cuts}
         --heavy-cut {decisions.search.heavy_cut} --out {output}
+
+  # The star the search found: its data, fetched from the archives by these recipes. Each
+  # reads the search's candidates as made in the baseline universe, so the star is fixed by
+  # the baseline search, and each product is fetched once whatever the universe.
+  star_catalogue:
+    type: data
+    format: csv
+    label: The star in Gaia DR4's catalogues
+    description: >-
+      The star's rows in gaia_source (position, parallax and its tentative bias),
+      nss_two_body_orbit (the orbit from positions and velocities) and nss_masses.
+    inputs: [src_fetch_star, search.src_gaia_archive, search.candidates#baseline]
+    recipe:
+      command: >-
+        python {inputs.src_fetch_star} --product catalogue
+        --candidates {inputs.search.candidates#baseline}
+        --archive {inputs.search.src_gaia_archive} --out {output}
+  star_positions:
+    type: data
+    format: csv
+    label: The star's individual positions
+    description: >-
+      Every position measurement Gaia made of the star: per transit and CCD, along the scan,
+      in mas from the reference point at J2017.5 (DR4 epoch astrometry).
+    inputs: [src_fetch_star, search.src_gaia_archive, search.candidates#baseline]
+    recipe:
+      command: >-
+        python {inputs.src_fetch_star} --product positions
+        --candidates {inputs.search.candidates#baseline}
+        --archive {inputs.search.src_gaia_archive} --out {output}
+  star_velocities:
+    type: data
+    format: csv
+    label: The star's individual radial velocities
+    description: Every radial velocity Gaia's spectrometer measured for the star, per transit.
+    inputs: [src_fetch_star, search.src_gaia_archive, search.candidates#baseline]
+    recipe:
+      command: >-
+        python {inputs.src_fetch_star} --product velocities
+        --candidates {inputs.search.candidates#baseline}
+        --archive {inputs.search.src_gaia_archive} --out {output}
+  star_windows:
+    type: data
+    format: vot
+    label: What Gaia's cameras recorded
+    description: >-
+      The small CCD windows Gaia sent home around the star at each transit: its own
+      pictures of it (DR4 epoch images, a VOTable).
+    inputs: [src_fetch_star, search.src_gaia_archive, search.candidates#baseline]
+    recipe:
+      command: >-
+        python {inputs.src_fetch_star} --product windows
+        --candidates {inputs.search.candidates#baseline}
+        --archive {inputs.search.src_gaia_archive} --out {output}
+  star_field:
+    type: data
+    format: jpg
+    label: The star's field, from Pan-STARRS
+    description: A Pan-STARRS colour image 0.1 degree across, centred on the star (CDS hips2fits).
+    inputs: [src_fetch_star, search.src_gaia_archive, star_catalogue]
+    recipe:
+      command: >-
+        python {inputs.src_fetch_star} --product field --catalogue {inputs.star_catalogue}
+        --archive {inputs.search.src_gaia_archive} --out {output}
 
 universes:
   baseline:

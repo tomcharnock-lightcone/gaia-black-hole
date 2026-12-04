@@ -37,3 +37,9 @@ data/** annex.largefiles=largerthan=100kb
 results/**/candidate_search.png annex.largefiles=largerthan=2mb
 
 search/results/**/candidates.csv annex.largefiles=largerthan=2mb
+
+results/**/star_catalogue.csv annex.largefiles=largerthan=100kb
+results/**/star_positions.csv annex.largefiles=largerthan=100kb
+results/**/star_velocities.csv annex.largefiles=largerthan=100kb
+results/**/star_windows.vot annex.largefiles=largerthan=100kb
+results/**/star_field.jpg annex.largefiles=largerthan=100kb

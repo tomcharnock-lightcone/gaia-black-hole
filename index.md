@@ -7,16 +7,16 @@ title: Gaia's parallax zero-point keeps the Milky Way's most massive stellar bla
 Among the binary stars whose masses Gaia DR4 estimates, the heaviest companion that gives
 no measurable light orbits a red giant, Gaia DR4 4144158418573343744 (Gaia BH15). DR4's
 table of binary masses puts it at
-{astra:value col=m2 where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$, inside the
+{astra:value col=m2 where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$ (1σ range {astra:value col=m2_lower where="rank=1" sig=2}`search.outputs.candidates`–{astra:value col=m2_upper where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$), inside the
 pair-instability mass gap, where stars are not expected to leave black holes. We fit the
 star's orbit to Gaia's position measurements and radial velocities. Whether the companion is
 in the gap turns on Gaia's parallax zero-point: with the parallax at face value it has
-{astra:value col=m2_msun where="route=uncalibrated" sig=3}`outputs.masses`$\,M_\odot$, inside
+{astra:value col=m2_msun where="route=uncalibrated" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=uncalibrated" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=uncalibrated" sig=2}`outputs.masses`)$\,M_\odot$, inside
 the gap; with the zero-point correction,
-{astra:value col=m2_msun where="route=calibrated" sig=3}`outputs.masses`$\,M_\odot$, below it.
+{astra:value col=m2_msun where="route=calibrated" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=calibrated" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=calibrated" sig=2}`outputs.masses`)$\,M_\odot$, below it.
 The orbit gives a distance of its own, with no parallax at all, and it sides with the
 correction: the companion then has
-{astra:value col=m2_msun where="route=orbital" sig=3}`outputs.masses`$\,M_\odot$, below the
+{astra:value col=m2_msun where="route=orbital" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=orbital" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=orbital" sig=2}`outputs.masses`)$\,M_\odot$, below the
 gap, and is likely the most massive stellar black hole known in the Milky Way, heavier than
 Gaia BH3 with probability
 {astra:value col=p_heavier_than_bh3 where="route=orbital" sig=2}`outputs.masses`. Without the
@@ -61,8 +61,8 @@ We start from DR4's table of binary masses, keeping the binaries whose companion
 **Heavy.** The heaviest well-measured neutron star has 2.35$\,M_\odot$
 {astra:cite}`search.prior_insights.heaviest_neutron_star`, and black holes are not seen
 between about 2 and 5$\,M_\odot$ {astra:cite}`search.prior_insights.black_hole_lower_mass_gap`.
-DR4 gives each mass with its 16th and 84th percentiles, its 1σ range, so we keep
-{astra}`companions whose 1σ range lies above 5 M☉ <search.decisions.heavy_cut>`: then the
+DR4 gives each mass with its 1σ confidence interval, so we keep
+{astra}`companions whose whole interval lies above 5 M☉ <search.decisions.heavy_cut>`: then the
 uncertainty of a mass is unlikely to let a neutron star through.
 
 **Dark.** An ordinary star of 5$\,M_\odot$ or more would add as much light as the visible
@@ -89,8 +89,7 @@ rather than a measurement, so we require
 
 The heaviest companion left ({astra}`the candidates <search.outputs.candidates>`) orbits a
 red giant, Gaia DR4 4144158418573343744. DR4's binary masses give it
-{astra:value col=m2 where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$
-({astra:value col=m2_lower where="rank=1" sig=2}`search.outputs.candidates`–{astra:value col=m2_upper where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$),
+{astra:value col=m2 where="rank=1" sig=2}`search.outputs.candidates` ({astra:value col=m2_lower where="rank=1" sig=2}`search.outputs.candidates`–{astra:value col=m2_upper where="rank=1" sig=2}`search.outputs.candidates`)$\,M_\odot$,
 with the visible star at
 {astra:value col=m1 where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$. That puts the
 companion inside the gap, and half as heavy again as Gaia BH3
@@ -178,23 +177,21 @@ Gaia's parallax at face value.
 :::
 
 By the orbit's own distance, the companion has
-{astra:value col=m2_msun where="route=orbital" sig=3}`outputs.masses`$\,M_\odot$
-({astra:value col=m2_p16 where="route=orbital" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=orbital" sig=2}`outputs.masses`$\,M_\odot$).
+{astra:value col=m2_msun where="route=orbital" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=orbital" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=orbital" sig=2}`outputs.masses`)$\,M_\odot$.
 Gaia's parallax with its zero-point correction gives a distance
 {astra:value col=tension_sigma where="route=calibrated" sig=1}`outputs.masses`σ from the
 orbit's, and a companion of
-{astra:value col=m2_msun where="route=calibrated" sig=3}`outputs.masses`$\,M_\odot$; at face
+{astra:value col=m2_msun where="route=calibrated" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=calibrated" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=calibrated" sig=2}`outputs.masses`)$\,M_\odot$; at face
 value, the parallax puts the star
 {astra:value col=tension_sigma where="route=uncalibrated" sig=2}`outputs.masses`σ further
 away than the orbit does, and the companion at
-{astra:value col=m2_msun where="route=uncalibrated" sig=3}`outputs.masses`$\,M_\odot$,
+{astra:value col=m2_msun where="route=uncalibrated" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=uncalibrated" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=uncalibrated" sig=2}`outputs.masses`)$\,M_\odot$,
 inside the gap ({astra}`the orbit sides with the correction <findings.calibration_confirmed>`).
 
 **Positions or velocities alone.** The velocities alone give the orbit's size in
 kilometres but not its inclination, and so only a minimum mass, with no distance needed at
 all: at least
-{astra:value col=m2_msun where="route=velocities_only" sig=2}`outputs.masses`$\,M_\odot$
-({astra:value col=m2_p16 where="route=velocities_only" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=velocities_only" sig=2}`outputs.masses`$\,M_\odot$),
+{astra:value col=m2_msun where="route=velocities_only" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=velocities_only" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=velocities_only" sig=2}`outputs.masses`)$\,M_\odot$,
 far heavier than any neutron star but too loose to place against the gap
 ({astra}`the velocities alone <findings.velocities_alone>`). The positions alone, which
 cover less than one orbit, leave the mass unconstrained
@@ -251,10 +248,10 @@ parallax at face value (right).
 
 Gaia's parallax zero-point correction keeps Gaia DR4 4144158418573343744, Gaia BH15, out of
 the pair-instability gap. Without it, the companion would weigh
-{astra:value col=m2_msun where="route=uncalibrated" sig=2}`outputs.masses`$\,M_\odot$, where
+{astra:value col=m2_msun where="route=uncalibrated" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=uncalibrated" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=uncalibrated" sig=2}`outputs.masses`)$\,M_\odot$, where
 theory says no star leaves a black hole; with it, or with the orbit's own distance, which
 needs no parallax and sides with the correction, it weighs
-{astra:value col=m2_msun where="route=orbital" sig=2}`outputs.masses`$\,M_\odot$: likely the
+{astra:value col=m2_msun where="route=orbital" sig=2}`outputs.masses` ({astra:value col=m2_p16 where="route=orbital" sig=2}`outputs.masses`–{astra:value col=m2_p84 where="route=orbital" sig=2}`outputs.masses`)$\,M_\odot$: likely the
 most massive stellar black hole known in the Milky Way, and below the gap
 ({astra}`conclusion <findings.conclusion>`). The gap's lower edge survives this star, as long
 as Gaia's parallaxes are corrected for their zero-point.

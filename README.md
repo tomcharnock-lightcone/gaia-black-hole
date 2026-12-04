@@ -3,13 +3,14 @@
 Gaia DR4 (December 2026) estimates the masses of over half a million binary stars. This
 analysis searches them for a visible star orbiting something heavy and dark, and finds the
 heaviest such companion around a red giant, Gaia DR4 4144158418573343744. DR4's binary
-masses put it inside the pair-instability mass gap, where no star should leave a black hole;
-DR4's black-hole catalogue, which calls the star Gaia BH15, puts it below. We weigh the
-companion ourselves from Gaia's individual position measurements and radial velocities.
-Whether it lands in the gap turns on Gaia's parallax zero-point: uncorrected, the companion
-has about 53 M☉, in the gap; corrected, or with the orbit's own distance, which needs no
-parallax and sides with the correction, about 37 M☉, below it, and likely the most massive
-stellar black hole known in the Milky Way. The distance and the visible star's mass are
+masses put it at 48 M☉ (1σ range 39–60 M☉), inside the pair-instability mass gap, where no
+star should leave a black hole; DR4's black-hole catalogue, which calls the star Gaia BH15,
+puts it below. We weigh the companion ourselves from Gaia's individual position
+measurements and radial velocities. Whether it lands in the gap turns on Gaia's parallax
+zero-point: uncorrected, the companion has 53.5 (40.8–69.2) M☉, in the gap; corrected,
+34.6 (26.7–44.4) M☉, or with the orbit's own distance, which needs no parallax and sides
+with the correction, 36.9 (32.1–42.9) M☉, below it, and likely the most massive stellar
+black hole known in the Milky Way. The distance and the visible star's mass are
 decisions of the analysis, with the alternatives kept on record.
 
 The analysis is written in [ASTRA](https://astra-spec.org) (`astra.yaml`) and run with

@@ -5,13 +5,14 @@ label: "A dark companion to Gaia DR4 4144158418573343744"
 description: |
   Gaia DR4 estimates the masses of over half a million binary stars. Searching them for
   visible stars that orbit something heavy and dark, the heaviest companion belongs to a red
-  giant, Gaia DR4 4144158418573343744, which DR4's binary masses put at 48 M☉: inside the
-  pair-instability mass gap, where no star should leave a black hole. We weigh it ourselves
-  from Gaia's position measurements and radial velocities. Whether it lands in the gap
-  turns on Gaia's parallax zero-point: uncorrected, the companion has 53 M☉, in the gap;
-  corrected, or with the orbit's own distance, which needs no parallax and sides with the
-  correction, 35 to 37 M☉, below it. It is then likely the most massive stellar black hole
-  known in the Milky Way.
+  giant, Gaia DR4 4144158418573343744, which DR4's binary masses put at 48 M☉ (1σ range
+  39–60 M☉): inside the pair-instability mass gap, where no star should leave a black
+  hole. We weigh it ourselves from Gaia's position measurements and radial velocities.
+  Whether it lands in the gap turns on Gaia's parallax zero-point: uncorrected, the
+  companion has 53.5 (40.8–69.2) M☉, in the gap; corrected, 34.6 (26.7–44.4) M☉, or with
+  the orbit's own distance, which needs no parallax and sides with the correction, 36.9
+  (32.1–42.9) M☉, below it. It is then likely the most massive stellar black hole known in
+  the Milky Way.
 tags: [gaia, black-hole, astrometry, example]
 
 analyses:
@@ -308,7 +309,7 @@ outputs:
     description: >-
       The fitted orbit, one parameter per row: period, eccentricity, the orbit's angular
       size, inclination, velocity amplitude and the two parallaxes, each with its median,
-      16th to 84th percentile range, and that range's half-width as a percentage.
+      1σ range, and that range's half-width as a percentage.
     inputs: [src_table_orbit, orbit_fit#baseline]
     recipe:
       command: python {inputs.src_table_orbit} --fit {inputs.orbit_fit#baseline} --out {output}
@@ -320,8 +321,8 @@ outputs:
       One row per route (orbital: the orbit's own distance;
       calibrated: Gaia's parallax with its zero-point correction; uncalibrated: at face
       value; velocities_only: a minimum mass from the velocities alone): the
-      parallax and distance, the visible star's mass, the companion's mass with its 16th to
-      84th percentile range, whether it lies in the gap, how far the route's distance is
+      parallax and distance, the visible star's mass, the companion's mass with its 1σ
+      range, whether it lies in the gap, how far the route's distance is
       from the orbit's own in sigma, and the probability that the companion is heavier than
       Gaia BH3.
     inputs:
@@ -449,7 +450,7 @@ decisions:
     options:
       gsp_phot:
         label: From Gaia's GSP-Phot, as in DR4's binary masses
-        description: 4.38 M☉ (16th to 84th percentile 4.19 to 4.56), from nss_masses.
+        description: 4.38 M☉ (1σ range 4.19–4.56 M☉), from nss_masses.
         excluded: >-
           GSP-Phot overestimated this star's distance, and so its luminosity and mass, as
           DR4's black-hole catalogue finds. Our own universe with it showed that it is the
@@ -605,7 +606,7 @@ findings:
       Of 558,610 binaries in Gaia DR4, 61 hold a companion that is heavy (its mass's 1σ
       range above 5 M☉) and measured to be dark (its flux ratio's 1σ range below 0.2). The
       heaviest, 48 (39–60) M☉, orbits the red giant Gaia DR4 4144158418573343744; the next
-      is 33 M☉.
+      is 33 (31–34) M☉.
     evidence:
       - artifact: search.candidates#baseline
       - artifact: candidate_search#baseline
@@ -678,7 +679,7 @@ findings:
     claim: >-
       The orbit gives a distance that uses no parallax at all, and it sides with Gaia's
       zero-point correction: Gaia's parallax with the correction sits 0.4σ from it, at
-      face value 1.8σ. The 53 M☉ in the gap at face value is the parallax's zero-point
+      face value 1.8σ. The 53.5 (40.8–69.2) M☉ in the gap at face value is the parallax's zero-point
       offset's doing, not the star's.
     evidence:
       - artifact: distances
@@ -692,7 +693,8 @@ findings:
       and sides with the correction, 36.9 (32.1–42.9) M☉: likely the most massive stellar
       black hole known in the Milky Way, heavier than Gaia BH3 with probability 0.81, and
       below the gap. GSP-Phot's mass for the visible star, which DR4's black-hole catalogue
-      finds unreliable, would also push it towards the gap, to 43 to 48 M☉. That catalogue,
+      finds unreliable, would also push it towards the gap: 43.0 (38.0–49.1) M☉ in our fit, 48
+      (39–60) M☉ in DR4's binary masses. That catalogue,
       adding ground-based velocities, finds 37.4 ± 1.7 M☉.
     evidence:
       - artifact: masses

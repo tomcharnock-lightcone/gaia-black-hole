@@ -59,9 +59,8 @@ decisions:
     label: How heavy counts as heavy
     rationale: >-
       A black hole must outweigh the heaviest neutron stars, about 2.35 M☉, and black holes
-      are not seen below about 5 M☉. DR4 gives each mass with its 16th and 84th percentiles,
-      its 1σ range, and nothing finer, so we keep companions whose whole 1σ range lies above
-      5 M☉: a mass's uncertainty is then unlikely to let a neutron star through.
+      are not seen below about 5 M☉. DR4 gives each mass with its 1σ confidence interval and
+      nothing finer, so we keep companions whose whole interval lies above 5 M☉: a mass's uncertainty is then unlikely to let a neutron star through.
     options:
       above_5_msun:
         label: The companion's 1σ range lies above 5 M☉

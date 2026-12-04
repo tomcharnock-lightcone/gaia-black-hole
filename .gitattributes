@@ -43,3 +43,5 @@ results/**/star_positions.csv annex.largefiles=largerthan=100kb
 results/**/star_velocities.csv annex.largefiles=largerthan=100kb
 results/**/star_windows.vot annex.largefiles=largerthan=100kb
 results/**/star_field.jpg annex.largefiles=largerthan=100kb
+
+results/**/orbit_fit.json annex.largefiles=largerthan=100kb

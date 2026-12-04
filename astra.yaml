@@ -24,6 +24,17 @@ inputs:
   src_fetch_star:
     path: src/fetch_star.py
     description: Fetches one Gaia DR4 product, or a survey image, for the search's first candidate.
+  src_gaia_io:
+    path: src/gaia_io.py
+    description: Reads the star's catalogue row, positions, velocities and windows.
+  src_orbit:
+    path: src/orbit.py
+    description: The orbit as Gaia sees it (DR4's along-scan model), and the masses.
+  src_fitting:
+    path: src/fitting.py
+    description: The joint fit of positions and velocities, with the fit's three decisions.
+  src_fit_orbit:
+    path: src/fit_orbit.py
 
 outputs:
   candidate_search:
@@ -110,6 +121,30 @@ outputs:
         python {inputs.src_fetch_star} --product field --catalogue {inputs.star_catalogue}
         --archive {inputs.search.src_gaia_archive} --out {output}
 
+  orbit_fit:
+    type: data
+    format: json
+    label: The star's orbit
+    description: >-
+      The star's orbit fitted to its Gaia positions and velocities together: the parameters,
+      their covariance, and 4000 draws of the orbit's size, shape, inclination, parallax,
+      velocity amplitude and the parallax the orbit itself implies.
+    inputs:
+      - src_fit_orbit
+      - src_fitting
+      - src_orbit
+      - src_gaia_io
+      - star_positions
+      - star_velocities
+      - star_catalogue
+    decisions: [outliers, noise, measurements]
+    recipe:
+      command: >-
+        python {inputs.src_fit_orbit} --positions {inputs.star_positions}
+        --velocities {inputs.star_velocities} --catalogue {inputs.star_catalogue}
+        --outliers {decisions.outliers} --noise {decisions.noise}
+        --measurements {decisions.measurements} --out {output}
+
 universes:
   baseline:
     description: The search as first made, with the cuts the literature supports.
@@ -117,6 +152,37 @@ universes:
       search.heavy_cut: above_5_msun
       search.dark_cut: below_0_2
       search.darkness_evidence: measured_flux_ratio
+      outliers: clip_5_sigma
+      noise: inflate_per_dataset
+      measurements: per_ccd
+
+decisions:
+  outliers:
+    label: Which position measurements to trust
+    rationale: >-
+      DR4's documentation warns that a few position measurements deviate grossly. After a
+      first fit we drop, once, those further from it than five times the typical residual.
+    options:
+      clip_5_sigma:
+        label: Drop measurements beyond 5 times the typical residual, once
+  noise:
+    label: How far to believe the stated errors
+    rationale: >-
+      Gaia's errors can be too small for a given star: this one is a pulsating giant, which
+      moves its light and its spectrum. We scale the errors of the positions and of the
+      velocities, each by its own factor, until the fit is consistent with them.
+    options:
+      inflate_per_dataset:
+        label: Scale each data set's errors to fit
+  measurements:
+    label: What counts as one measurement
+    rationale: >-
+      At each transit Gaia measures the star on up to nine CCDs. They share the satellite's
+      pointing and calibration at that moment, so they need not be independent. We fit each
+      CCD's measurement as its own.
+    options:
+      per_ccd:
+        label: Each CCD's measurement on its own
 
 prior_insights:
   pair_instability_gap:

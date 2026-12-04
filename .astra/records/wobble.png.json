@@ -1,12 +1,12 @@
 {
   "address": "wobble",
-  "content_hash": "sha256:85052646adcc729486c78261e25c4918962da73398619ae6b3cb1d4dcae17372",
+  "content_hash": "sha256:4c5e14bffe44da4ba41c7beb1e44879d6bada1312f7bc0cee5eaf6ce28f40d44",
   "generated_by": {
-    "commit": "53afa489210aa4ab7d5bdb10f46f483f1918604c",
+    "commit": "8b0cf51c64900b59a8bd0fa16378723cdd96010d",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T15:49:54.404Z",
+    "finished": "2026-12-04T17:42:02.489Z",
     "inputs": [
       {
         "content_hash": "sha256:42c1f08a6d06df2b4c0dd5da483cb7a185903b4bc317d5035bb29024368ad90e",
@@ -34,17 +34,17 @@
         "size": 113001
       },
       {
-        "content_hash": "sha256:b1bb32f4a463068b446807b2cbba6ed3feedfa36f6b13b921c9703f4aa88ceeb",
+        "content_hash": "sha256:a3d2be531d2850568a9179043431f2db56f67be592b3f686e6ddee487b17e7e6",
         "entry": "orbit_fit#baseline",
-        "size": 583050
+        "size": 582899
       }
     ],
     "runner": {
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T15:49:52.807Z"
+    "started": "2026-12-04T17:42:01.033Z"
   },
-  "size": 208650,
+  "size": 207613,
   "spec_version": "0.1.0"
 }

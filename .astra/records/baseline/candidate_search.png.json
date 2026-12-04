@@ -1,12 +1,12 @@
 {
   "address": "candidate_search#baseline",
-  "content_hash": "sha256:df7a028f7c59e5f166d4a232351338a45f43b149d406fc4bb94fecda085b4696",
+  "content_hash": "sha256:986a9967ec8e70587774c88cdfa0798453b9ba392063b412cee974b1c611fa23",
   "generated_by": {
-    "commit": "13b40622820d1eb0d943387fefd44bbdd19876c1",
+    "commit": "af43c03dd54f4c6114a25abbfba24b9d1713622e",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T13:17:24.802Z",
+    "finished": "2026-12-04T13:18:27.231Z",
     "inputs": [
       {
         "content_hash": "sha256:e6f7faa9a6bcb1934c6ac415db1c1600d7c307a57321aef19dfc54f9ff8a3f6e",
@@ -19,14 +19,14 @@
         "size": 2046
       },
       {
-        "content_hash": "sha256:f7d0d94e34426bf4ba30081170b4a2fce2f0532eb24e2e3a39f369ed65a4362c",
+        "content_hash": "sha256:7b66fb46d5290c8570139e7a1425d25da2a7a300ee4ef30cb73bdbeb069672c1",
         "entry": "src_cuts",
-        "size": 314
+        "size": 671
       },
       {
-        "content_hash": "sha256:e20daf8411f489003feb1558c8c9869ff4865f01feab5a5e7e842e97e73160cd",
+        "content_hash": "sha256:5a5a1d9c1b4a6be5df5d492f77dbf73c25336f18b24630db1ad4f291b21a69f8",
         "entry": "candidates",
-        "size": 11583
+        "size": 8297
       },
       {
         "content_hash": "sha256:9258287035ba9511fe0d76fa7663db94342f24b16643e195dda9448d7d09bab1",
@@ -38,8 +38,8 @@
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T13:17:23.119Z"
+    "started": "2026-12-04T13:18:25.441Z"
   },
-  "size": 144757,
+  "size": 138870,
   "spec_version": "0.1.0"
 }

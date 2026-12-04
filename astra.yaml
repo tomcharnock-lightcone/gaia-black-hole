@@ -1,4 +1,11 @@
 # ASTRA Analysis Specification
 
 spec_version: "0.1.0"
-label: "gaia-black-hole"
+label: "A dark companion to Gaia DR4 4144158418573343744"
+description: |
+  Gaia DR4 estimates the masses of over half a million binary stars. Searching them for
+  visible stars that orbit something heavy and dark, the heaviest companion belongs to a red
+  giant, Gaia DR4 4144158418573343744, which the catalogue puts at about 48 solar masses.
+  From Gaia's individual position measurements and radial velocities we fit the orbit
+  ourselves, weigh the unseen companion, and ask whether it can only be a black hole.
+tags: [gaia, black-hole, astrometry, example]

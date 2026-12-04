@@ -47,3 +47,6 @@ results/**/star_field.jpg annex.largefiles=largerthan=100kb
 results/**/orbit_fit.json annex.largefiles=largerthan=100kb
 
 results/**/companion_mass.json annex.largefiles=largerthan=2mb
+
+results/**/distances.json annex.largefiles=largerthan=2mb
+results/**/distance_check.png annex.largefiles=largerthan=2mb

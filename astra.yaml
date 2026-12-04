@@ -39,6 +39,10 @@ inputs:
   src_companion_mass:
     path: src/companion_mass.py
     description: Weighs the companion from the fitted orbit, given the two levers.
+  src_distances:
+    path: src/distances.py
+  src_plot_distance_check:
+    path: src/plot_distance_check.py
 
 outputs:
   candidate_search:
@@ -163,6 +167,39 @@ outputs:
         python {inputs.src_companion_mass} --fit {inputs.orbit_fit}
         --catalogue {inputs.star_catalogue} --primary-mass {decisions.primary_mass}
         --distance {decisions.distance} --out {output}
+
+  distances:
+    type: metric
+    format: json
+    label: Three distances
+    description: >-
+      The star's parallax and distance three ways, uncalibrated, calibrated and the orbit's
+      own, and how far each of Gaia's two is from the orbit's, in sigma.
+    inputs: [src_distances, src_gaia_io, orbit_fit#baseline, star_catalogue]
+    recipe:
+      command: >-
+        python {inputs.src_distances} --fit {inputs.orbit_fit#baseline}
+        --catalogue {inputs.star_catalogue} --out {output}
+  distance_check:
+    type: figure
+    format: png
+    label: How far away is it?
+    description: >-
+      The three distances side by side, each with the companion's mass it gives and how far
+      it is from the orbit's own distance.
+    inputs:
+      - src_plot_distance_check
+      - src_style
+      - distances
+      - companion_mass#face_value_parallax
+      - companion_mass#calibrated_parallax
+      - companion_mass#baseline
+    recipe:
+      command: >-
+        python {inputs.src_plot_distance_check} --distances {inputs.distances}
+        --masses {inputs.companion_mass#face_value_parallax}
+        {inputs.companion_mass#calibrated_parallax} {inputs.companion_mass#baseline}
+        --out {output}
 
 universes:
   baseline:

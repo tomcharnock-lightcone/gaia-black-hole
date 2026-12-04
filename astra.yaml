@@ -140,3 +140,13 @@ prior_insights:
     evidence:
       - doi: 10.48550/arXiv.2209.06833
         quote: {exact: "500 times more luminous than the entire system"}
+
+findings:
+  assumed_darkness:
+    label: Dark by assumption
+    claim: >-
+      Of the 93 heavy companions that pass dark_cut, 32 have no measured flux ratio: their
+      orbits come from positions alone, and Gaia records the ratio's bounds as 0 and 0. They
+      pass because Gaia assumed them dark, not because they were seen to be.
+    evidence:
+      - artifact: candidates#baseline

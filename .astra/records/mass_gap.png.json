@@ -1,17 +1,17 @@
 {
   "address": "mass_gap",
-  "content_hash": "sha256:abeaa09a8b3bfa98ddb52c92fb2794a649d33a4a22570828787784e9894e6c6d",
+  "content_hash": "sha256:177c782d431f77f8417337b75bcd41e37d214808be4acf54a7cfc5bf2c85f90d",
   "generated_by": {
-    "commit": "2efaff6681629a72a86e93ebc139ca40ba957447",
+    "commit": "8b0cf51c64900b59a8bd0fa16378723cdd96010d",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T16:22:11.186Z",
+    "finished": "2026-12-04T17:42:03.065Z",
     "inputs": [
       {
-        "content_hash": "sha256:454ab1543cf385b8d4e6bc0ab8b3678a77b0e97cebd930c816252f5cb895926a",
+        "content_hash": "sha256:c09d10547ca8407aaa8243ad1e4a7883dde7d5aa4c3e9657852289ebc5cf853e",
         "entry": "src_plot_mass_gap",
-        "size": 4901
+        "size": 4796
       },
       {
         "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
@@ -29,32 +29,27 @@
         "size": 8297
       },
       {
-        "content_hash": "sha256:af9872907de646aa09e19ab8654443086cc0c00cd0a74098eaee81d735fc7cfb",
+        "content_hash": "sha256:908851a0422780e7752a2f6af6ab9b9281556023660f9aa338f1dbadf121cb75",
         "entry": "companion_mass#face_value_parallax",
-        "size": 26292
+        "size": 26317
       },
       {
-        "content_hash": "sha256:e273169278a5389ea32c3b6a768a4322e2e73d00880811901acf1a6b3c246a5b",
+        "content_hash": "sha256:34a2167ceea2aa6c8c6ec4f5174306241e5a0684168dc7dbe90582260c435dd7",
         "entry": "companion_mass#calibrated_parallax",
-        "size": 26273
+        "size": 26259
       },
       {
-        "content_hash": "sha256:f751a4e97d32377b4043fc258101955c824fc427723907b5238b01c14ad80772",
+        "content_hash": "sha256:11542f7ff7b1ef012995cfbe91cd174f065bb629a33585f6f0a3ab1d90f9844f",
         "entry": "companion_mass#baseline",
-        "size": 26294
-      },
-      {
-        "content_hash": "sha256:08b5ee5c46357b49c9ca0c4dc6d1e34c46d7f264f7f6ea14ec76397fd31974e0",
-        "entry": "companion_mass#velocities_only",
-        "size": 26295
+        "size": 26299
       }
     ],
     "runner": {
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T16:22:09.599Z"
+    "started": "2026-12-04T17:42:01.601Z"
   },
-  "size": 170184,
+  "size": 162744,
   "spec_version": "0.1.0"
 }

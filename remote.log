@@ -1,1 +1,2 @@
 6069e6fc-e27b-4c0e-a0f0-bfa3972b1f80 autoenable=true encryption=none name=origin-storage type=git-lfs url=https://github.com/tomcharnock-lightcone/gaia-black-hole timestamp=1796407462s
+6620b1b2-6fa7-41f1-ae5e-942ccae0067a autoenable=true sameas-name=origin-storage-ssh sameas-uuid=6069e6fc-e27b-4c0e-a0f0-bfa3972b1f80 type=git-lfs url=git@github.com:tomcharnock-lightcone/gaia-black-hole.git timestamp=1796407462s

@@ -205,7 +205,7 @@ outputs:
 
   sky_view:
     type: figure
-    format: png
+    format: jpg
     label: The star, as a telescope and as Gaia sees it
     description: >-
       The star's field from Pan-STARRS, 6 arcmin across, beside twelve of the small windows

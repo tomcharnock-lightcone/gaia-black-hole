@@ -71,7 +71,7 @@ def test_distance_check(tmp_path):
 
 def test_sky_view(tmp_path):
     pngs = []
-    for name in ("a.png", "b.png"):
+    for name in ("a.jpg", "b.jpg"):
         run("plot_sky_view.py", "--field", RESULTS / "star_field.jpg",
             "--windows", RESULTS / "star_windows.vot", "--positions", RESULTS / "star_positions.csv",
             "--out", tmp_path / name)

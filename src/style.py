@@ -65,8 +65,11 @@ def apply_style() -> None:
 
 
 def save(fig, path: Path) -> None:
-    """Write a figure as a PNG that is the same bytes on every run."""
+    """Write a figure, the same bytes on every run: PNG for plots, JPEG for photographs."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=150, metadata={"Software": None})
+    if path.suffix.lower() in (".jpg", ".jpeg"):
+        fig.savefig(path, dpi=150, pil_kwargs={"quality": 90, "optimize": True})
+    else:
+        fig.savefig(path, dpi=150, metadata={"Software": None})
     plt.close(fig)

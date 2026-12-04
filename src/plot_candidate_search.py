@@ -2,20 +2,24 @@
 
 Usage:
     python src/plot_candidate_search.py --candidates candidates.csv \
-        --counts data/gaia/binary_mass_counts.csv --heavy-cut above_5_msun --out search.png
+        --counts search/data/gaia/binary_mass_counts.csv --cuts search/src/cuts.py \
+        --heavy-cut above_5_msun --out search.png
+
+The cut values belong to the search sub-analysis; `--cuts` names its cuts.py, which the
+top analysis declares as an input by address (search.src_cuts), so there is one copy.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 from pathlib import Path
 
 import numpy as np
 from matplotlib.colors import LogNorm
 
 import style
-from cuts import HEAVY
 
 BIN = 0.05  # dex: the counts file's bins (log_m_bin = floor(20 log10 m))
 
@@ -35,13 +39,25 @@ def read_counts(path: Path):
     return edges1, edges2, np.ma.masked_equal(grid, 0), int(n.sum())
 
 
+def load_cuts(path: Path):
+    """The search's cuts module, loaded from its file."""
+    spec = importlib.util.spec_from_file_location("cuts", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--candidates", type=Path, required=True)
     parser.add_argument("--counts", type=Path, required=True)
-    parser.add_argument("--heavy-cut", choices=sorted(HEAVY), required=True)
+    parser.add_argument("--cuts", type=Path, required=True)
+    parser.add_argument("--heavy-cut", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    heavy = load_cuts(args.cuts).HEAVY
+    if args.heavy_cut not in heavy:
+        parser.error(f"--heavy-cut must be one of {', '.join(sorted(heavy))}")
 
     with open(args.candidates, newline="") as f:
         cands = list(csv.DictReader(f))
@@ -61,7 +77,7 @@ def main() -> None:
     bar.outline.set_edgecolor(style.GRID)
     bar.ax.tick_params(colors=style.MUTED)
 
-    cut = HEAVY[args.heavy_cut]
+    cut = heavy[args.heavy_cut]
     ax.axhline(cut, color=style.MUTED, lw=1.2, ls=(0, (5, 4)))
     ax.text(0.105, cut * 1.08, f"heavy: above {cut:g} M☉", color=style.MUTED, fontsize=13)
 

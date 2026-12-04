@@ -9,7 +9,7 @@ import pytest
 from select_candidates import read_binaries, select
 
 ROOT = Path(__file__).resolve().parents[1]
-BINARIES = ROOT / "data/gaia/binary_masses.csv"
+BINARIES = ROOT / "search/data/gaia/binary_masses.csv"
 OUR_STAR = "4144158418573343744"
 
 
@@ -55,7 +55,7 @@ def test_stricter_darkness_loses_our_star():
 
 def run_cli(out, heavy="above_5_msun", dark="below_0_2", evidence="measured_flux_ratio"):
     return subprocess.run(
-        [sys.executable, str(ROOT / "src/select_candidates.py"), "--binaries", str(BINARIES),
+        [sys.executable, str(ROOT / "search/src/select_candidates.py"), "--binaries", str(BINARIES),
          "--heavy-cut", heavy, "--dark-cut", dark, "--darkness-evidence", evidence,
          "--out", str(out)],
         capture_output=True, text=True,

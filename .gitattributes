@@ -34,5 +34,6 @@ data/** annex.largefiles=largerthan=100kb
 # 2 MB; data goes to the annex over 100 KB. `lc init` adds a line for each
 # new output and leaves one that is here as it is: change its limit to keep
 # that output's results elsewhere.
-results/**/candidates.csv annex.largefiles=largerthan=2mb
 results/**/candidate_search.png annex.largefiles=largerthan=2mb
+
+search/results/**/candidates.csv annex.largefiles=largerthan=2mb

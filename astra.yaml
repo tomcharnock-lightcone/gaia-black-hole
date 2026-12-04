@@ -657,18 +657,20 @@ findings:
       - artifact: distances
       - artifact: distance_check
   conclusion:
-    label: A 37 M☉ black hole, below the gap
+    label: Likely the Milky Way's most massive stellar black hole, below the gap
     claim: >-
-      Gaia DR4 4144158418573343744, Gaia BH15, holds a dark companion of 37 (32–43) M☉:
-      heavier than any other stellar black hole known in the Milky Way, Gaia BH3
-      included, but below the pair-instability gap. It entered the gap only through two
-      inputs: Gaia's parallax taken at face value, which gives 53 M☉, and GSP-Phot's mass for
-      the visible star, which gives 43 to 48 M☉. The orbit's own distance, which needs no
-      parallax, sides against the first, and DR4's black-hole catalogue against the second.
+      From Gaia's data alone, Gaia DR4 4144158418573343744, Gaia BH15, holds a dark
+      companion of 36.9 (32.1–42.9) M☉: likely the most massive stellar black hole known in
+      the Milky Way, heavier than Gaia BH3 with probability 0.81, and below the
+      pair-instability gap. It enters the gap only through Gaia's parallax taken at face
+      value, which gives 53.5 M☉, or GSP-Phot's mass for the visible star, which gives 43 to
+      48 M☉. The orbit's own distance, which needs no parallax, sides against the first,
+      and DR4's black-hole catalogue against the second; that catalogue, adding
+      ground-based velocities, finds 37.4 ± 1.7 M☉.
     evidence:
+      - artifact: masses
       - artifact: mass_gap
       - artifact: distance_check
-      - artifact: companion_mass#baseline
       - doi: 10.48550/arXiv.2612.04279
         location: {value: page=8}
         quote: {exact: "the GSP-Phot parameters are unreliable"}
@@ -686,3 +688,34 @@ findings:
       - doi: 10.48550/arXiv.2612.04279
         location: {value: page=7}
         quote: {exact: "2620.7 ± 3.5"}
+  velocities_alone:
+    label: The velocities alone
+    claim: >-
+      From Gaia's radial velocities alone, with no inclination and no distance, the
+      companion has at least 48.0 (28.0–81.7) M☉: far heavier than any neutron star, but
+      too loosely bounded to place it relative to the gap.
+    evidence:
+      - artifact: companion_mass#velocities_only
+      - artifact: masses
+  positions_alone:
+    label: The positions alone
+    claim: >-
+      From Gaia's positions alone, which cover less than one of the star's orbits, the
+      companion's mass is unconstrained, 260 (35–1050) M☉. Only positions and velocities
+      together pin it down.
+    evidence:
+      - artifact: companion_mass#positions_only
+      - artifact: masses
+  likely_heaviest:
+    label: Likely heavier than Gaia BH3
+    claim: >-
+      From Gaia's data alone, by the orbit's own distance, the companion is heavier than
+      Gaia BH3 (32.7 M☉), the heaviest stellar black hole known in the Milky Way before
+      DR4, with probability 0.81.
+    evidence:
+      - artifact: masses
+      - doi: 10.48550/arXiv.2404.10486
+        quote:
+          exact: >-
+            The BH in the Gaia BH3 system is more massive than any other Galactic
+            stellar-origin BH known thus far

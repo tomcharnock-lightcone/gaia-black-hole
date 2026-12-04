@@ -1,12 +1,12 @@
 {
   "address": "distance_check",
-  "content_hash": "sha256:6c468a618e5dda812114c20f7bc0a33b4915ef7e8fc942f29dafba1446df71c9",
+  "content_hash": "sha256:71bf5e04a44b26714b7a8b6ccef5a555b90ed47c13e75db751f55ae442976cc6",
   "generated_by": {
-    "commit": "53afa489210aa4ab7d5bdb10f46f483f1918604c",
+    "commit": "8b0cf51c64900b59a8bd0fa16378723cdd96010d",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T15:49:54.728Z",
+    "finished": "2026-12-04T17:42:02.923Z",
     "inputs": [
       {
         "content_hash": "sha256:641790864bfa26ea7d425605db058144ff6a2232f037ae266caebae0dd9fe46a",
@@ -19,32 +19,32 @@
         "size": 2211
       },
       {
-        "content_hash": "sha256:86a66859c9f7f6e1986bcf72fffc9f5247ff324a651f12b1b67686ba9b36de13",
+        "content_hash": "sha256:e01f709734b97ad1e19e9b5adb6a8a7a3963feca541211a44a94b485426f425f",
         "entry": "distances",
         "size": 696
       },
       {
-        "content_hash": "sha256:af9872907de646aa09e19ab8654443086cc0c00cd0a74098eaee81d735fc7cfb",
+        "content_hash": "sha256:908851a0422780e7752a2f6af6ab9b9281556023660f9aa338f1dbadf121cb75",
         "entry": "companion_mass#face_value_parallax",
-        "size": 26292
+        "size": 26317
       },
       {
-        "content_hash": "sha256:e273169278a5389ea32c3b6a768a4322e2e73d00880811901acf1a6b3c246a5b",
+        "content_hash": "sha256:34a2167ceea2aa6c8c6ec4f5174306241e5a0684168dc7dbe90582260c435dd7",
         "entry": "companion_mass#calibrated_parallax",
-        "size": 26273
+        "size": 26259
       },
       {
-        "content_hash": "sha256:f751a4e97d32377b4043fc258101955c824fc427723907b5238b01c14ad80772",
+        "content_hash": "sha256:11542f7ff7b1ef012995cfbe91cd174f065bb629a33585f6f0a3ab1d90f9844f",
         "entry": "companion_mass#baseline",
-        "size": 26294
+        "size": 26299
       }
     ],
     "runner": {
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T15:49:53.359Z"
+    "started": "2026-12-04T17:42:01.610Z"
   },
-  "size": 123488,
+  "size": 123487,
   "spec_version": "0.1.0"
 }

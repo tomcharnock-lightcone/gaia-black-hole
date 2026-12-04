@@ -33,7 +33,7 @@ def rows(draws: dict) -> list[dict]:
         x = np.asarray(draws[key]) * scale
         p16, p50, p84 = np.percentile(x, [16, 50, 84])
         out.append({"parameter": name, "unit": unit, "description": description,
-                    "median": f"{p50:.6g}", "p16": f"{p16:.6g}", "p84": f"{p84:.6g}",
+                    "median": f"{p50:.4g}", "p16": f"{p16:.4g}", "p84": f"{p84:.4g}",
                     "half_width_pct": f"{100 * (p84 - p16) / 2 / abs(p50):.3g}"})
     return out
 

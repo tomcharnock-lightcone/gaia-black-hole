@@ -18,8 +18,8 @@ import style
 
 ROWS = [  # top to bottom
     ("uncalibrated", "Gaia's parallax,\nat face value", style.UNCALIBRATED),
-    ("calibrated", "Gaia's parallax,\ncalibrated", style.CALIBRATED),
-    ("orbital", "The orbit's own distance\n(velocities and wobble)", style.ORBITAL),
+    ("calibrated", "Gaia's parallax,\nzero-point corrected", style.CALIBRATED),
+    ("orbital", "The orbit's own distance\n(velocities and positions)", style.ORBITAL),
 ]
 GAP_EDGE = 45  # solar masses: the lower edge of the pair-instability gap (Farmer et al. 2019)
 

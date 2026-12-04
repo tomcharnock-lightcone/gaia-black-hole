@@ -284,8 +284,8 @@ outputs:
     label: The orbit, animated
     description: >-
       The red giant and its dark companion circling their centre of mass, face-on and to
-      scale against the orbits of Jupiter and Saturn, with this universe's masses and
-      distance: one period in 96 frames.
+      scale against the orbits of Jupiter and Saturn, with the masses and distance of the
+      route named in its title: one period in 96 frames.
     inputs: [src_animate_orbit, src_style, src_orbit, orbit_fit, companion_mass]
     recipe:
       command: >-
@@ -308,9 +308,11 @@ outputs:
     format: csv
     label: The companion's mass, by route
     description: >-
-      One row per route to the star's distance: the parallax and distance, the visible
-      star's mass, the companion's mass with its 16th to 84th percentile range, whether it
-      lies in the gap, and how far the route's distance is from the orbit's own, in sigma.
+      One row per route to the star's distance (orbital: the orbit's own; calibrated:
+      Gaia's parallax with its zero-point correction; uncalibrated: at face value): the
+      parallax and distance, the visible star's mass, the companion's mass with its 16th to
+      84th percentile range, whether it lies in the gap, and how far the route's distance is
+      from the orbit's own, in sigma.
     inputs:
       - src_table_masses
       - distances

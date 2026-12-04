@@ -14,24 +14,23 @@ import csv
 import json
 from pathlib import Path
 
-ROUTES = [  # (route, description), in the order of the table
-    ("orbital", "the orbit's own distance, from the velocities and the orbit on the sky"),
-    ("calibrated", "Gaia's parallax, with its zero-point correction"),
-    ("uncalibrated", "Gaia's parallax at face value"),
-]
+ROUTES = ["orbital", "calibrated", "uncalibrated"]  # the order of the table:
+# the orbit's own distance; Gaia's parallax with its zero-point correction; at face value
 GAP_EDGE = 45  # M☉: the lower edge of the pair-instability gap (Farmer et al. 2019)
 
 
 def rows(distances: dict, masses: dict) -> list[dict]:
     out = []
-    for route, description in ROUTES:
+    for route in ROUTES:
         m = masses[route]
         tension = distances["tension_sigma"].get(f"{route}_vs_orbital", "")
         out.append({
-            "route": route, "description": description,
-            "parallax_mas": m["parallax_mas"]["median"], "distance_kpc": m["distance_kpc"]["median"],
-            "m1_msun": m["m1_msun"]["median"],
-            "m2_msun": m["m2_msun"]["median"], "m2_p16": m["m2_msun"]["p16"], "m2_p84": m["m2_msun"]["p84"],
+            "route": route,
+            "parallax_mas": round(m["parallax_mas"]["median"], 3),
+            "distance_kpc": round(m["distance_kpc"]["median"], 2),
+            "m1_msun": round(m["m1_msun"]["median"], 1),
+            "m2_msun": round(m["m2_msun"]["median"], 1),
+            "m2_p16": round(m["m2_msun"]["p16"], 1), "m2_p84": round(m["m2_msun"]["p84"], 1),
             "in_gap": "yes" if m["m2_msun"]["median"] > GAP_EDGE else "no",
             "tension_sigma": "" if tension == "" else abs(tension),
         })

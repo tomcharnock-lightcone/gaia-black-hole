@@ -93,7 +93,7 @@ def main() -> None:
     span = years.max() - years.min()
     length = 2 * a0                                    # the ellipse's long axis, mas
     coin_km = 0.023 * 206264.8e3 / length / 1e3        # a 23 mm coin subtends that from here
-    ax.set_title(f"The wobble: an ellipse {length:.1f} mas long,\nthe width of a coin seen from "
+    ax.set_title(f"The star's orbit on the sky: an ellipse {length:.1f} mas long,\nthe width of a coin seen from "
                  f"about {round(coin_km, -2):,.0f} km", loc="left", pad=12)
     ax.text(0.02, 0.02, f"Gaia watched for {span:.1f} years of a {period:.1f}-year orbit.\n"
                         "Each line is one pass: it fixes the star along the scan only.",

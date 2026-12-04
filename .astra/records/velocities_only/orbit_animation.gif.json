@@ -1,17 +1,17 @@
 {
   "address": "orbit_animation#velocities_only",
-  "content_hash": "sha256:2b54671cf431abe81ff150e6b9e923734f2536f6eff775fda069a39223f35672",
+  "content_hash": "sha256:b7ecf4b4a3c80047950472f7c92424d6fc6f4f39fc8de5d593af08ac3ae46f77",
   "generated_by": {
-    "commit": "53afa489210aa4ab7d5bdb10f46f483f1918604c",
+    "commit": "ae1fb1e9405f7b241bc48f7f1d4f032697e2186e",
     "environment": {
       "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
     },
-    "finished": "2026-12-04T15:50:12.472Z",
+    "finished": "2026-12-04T15:51:39.185Z",
     "inputs": [
       {
-        "content_hash": "sha256:6054ad0a2bf50839d8044907c95eab87959fd1649a25953c71014509c30a1b64",
+        "content_hash": "sha256:3011e7087b5e298d29a24e54bdb060e1f6a384ddb23679ad7731879cf25b50ab",
         "entry": "src_animate_orbit",
-        "size": 5479
+        "size": 5664
       },
       {
         "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
@@ -38,8 +38,8 @@
       "id": "lightcone-cli",
       "version": "0.6.0rc3.dev12+g99be101ea"
     },
-    "started": "2026-12-04T15:49:52.420Z"
+    "started": "2026-12-04T15:51:18.238Z"
   },
-  "size": 453343,
+  "size": 378657,
   "spec_version": "0.1.0"
 }

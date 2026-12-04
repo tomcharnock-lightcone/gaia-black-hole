@@ -1,0 +1,30 @@
+{
+  "address": "dr4_black_holes",
+  "content_hash": "sha256:1082ad3a7703f6d7406713d786a3d0f79ead12f7f1d5b8c93468c3e53ef0ee9e",
+  "generated_by": {
+    "commit": "6e6ecc12477492b95f6bd7ed85001a7c320e35a7",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T14:32:18.057Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:c91b706fe3c090db55af0b3622e936a0e87d80619702d150daf444fe9b2362d5",
+        "entry": "src_fetch_black_holes",
+        "size": 1457
+      },
+      {
+        "content_hash": "sha256:b4c56a505253478c3ceabf0225ef070bc74c9664f2fcd49ff5e3c77cb6a427f3",
+        "entry": "search.src_gaia_archive",
+        "size": 4293
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T14:32:06.210Z"
+  },
+  "size": 3562,
+  "spec_version": "0.1.0"
+}

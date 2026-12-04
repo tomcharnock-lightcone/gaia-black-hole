@@ -1,0 +1,30 @@
+{
+  "address": "orbit_parameters",
+  "content_hash": "sha256:81448c9e8b6327d9cf7eb40bb0b163ceaa941933ba4d966bde2276b1e6b9a29f",
+  "generated_by": {
+    "commit": "416767aa81b78520119565a9b6dc163609b2e906",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T15:31:00.783Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:c5d072419f64e93c04dda5066e77cd29b03db8a150cdba4aa9611f29f28a92cc",
+        "entry": "src_table_orbit",
+        "size": 2063
+      },
+      {
+        "content_hash": "sha256:9f747447cf5f3d90f71dfd554ac0b6d2243ded247e1aa69ec8ebc22c711c7f5a",
+        "entry": "orbit_fit#baseline",
+        "size": 583008
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T15:31:00.575Z"
+  },
+  "size": 547,
+  "spec_version": "0.1.0"
+}

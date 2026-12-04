@@ -382,3 +382,46 @@ findings:
       - doi: 10.48550/arXiv.2612.04279
         location: {value: page=8}
         quote: {exact: "Gaia BH15 likely hosts the most massive BH of the sample"}
+  mass_from_the_orbit:
+    label: The companion's mass, from the orbit alone
+    claim: >-
+      From Gaia's own positions and velocities, with the visible star at 0.8 solar masses
+      and the distance from the orbit itself, the companion has 36.9 (32.1–42.9) solar
+      masses: below the pair-instability gap, and in agreement with DR4's black-hole
+      catalogue (37.4 ± 1.7).
+    evidence:
+      - artifact: companion_mass#baseline
+      - artifact: orbit_fit#baseline
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=8}
+        quote: {exact: "Gaia BH15 likely hosts the most massive BH of the sample"}
+  two_distances_agree:
+    label: Two distances agree
+    claim: >-
+      The orbit's own distance, 2.80 (2.66–2.96) kpc, and Gaia's calibrated parallax, 2.73
+      (2.65–2.81) kpc, agree. With the calibrated parallax the companion has 34.6
+      (26.7–44.4) solar masses.
+    evidence:
+      - artifact: companion_mass#baseline
+      - artifact: companion_mass#calibrated_parallax
+  face_value_in_the_gap:
+    label: At face value, in the gap
+    claim: >-
+      Taken at face value, Gaia's parallax puts the star at 3.17 (3.06–3.28) kpc and the
+      companion at 53.5 (40.8–69.2) solar masses, inside the gap: Gaia's known parallax
+      offset alone moves the companion into it or out of it.
+    evidence:
+      - artifact: companion_mass#face_value_parallax
+      - artifact: companion_mass#calibrated_parallax
+  gsp_phot_route:
+    label: The route to 48
+    claim: >-
+      With GSP-Phot's 4.37 (4.19–4.56) solar masses for the visible star, the companion has
+      43.0 (38.0–49.1) solar masses, close to the 48 (39–60) of DR4's binary masses. That
+      route rests on a stellar mass that DR4's black-hole catalogue finds unreliable.
+    evidence:
+      - artifact: companion_mass#gsp_phot_mass
+      - artifact: search.candidates#baseline
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=8}
+        quote: {exact: "the GSP-Phot parameters are unreliable"}

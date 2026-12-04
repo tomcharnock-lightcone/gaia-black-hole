@@ -63,3 +63,5 @@ results/**/orbit_animation.gif annex.largefiles=largerthan=2mb
 
 results/**/orbit_parameters.csv annex.largefiles=largerthan=2mb
 results/**/masses.csv annex.largefiles=largerthan=2mb
+
+results/**/ground_comparison.png annex.largefiles=largerthan=2mb

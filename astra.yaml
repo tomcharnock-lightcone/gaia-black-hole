@@ -60,6 +60,8 @@ inputs:
     path: src/table_orbit.py
   src_table_masses:
     path: src/table_masses.py
+  src_plot_ground_comparison:
+    path: src/plot_ground_comparison.py
 
 outputs:
   candidate_search:
@@ -336,6 +338,26 @@ outputs:
         --row calibrated={inputs.companion_mass#calibrated_parallax}
         --row uncalibrated={inputs.companion_mass#face_value_parallax}
         --row velocities_only={inputs.companion_mass#velocities_only}
+        --out {output}
+
+  ground_comparison:
+    type: figure
+    format: png
+    label: With ground-based velocities
+    description: >-
+      Our orbit's period and the companion's mass, from Gaia's measurements with the orbit's
+      own distance, beside DR4's black-hole catalogue, which added ground-based radial
+      velocities: the same values, far more precisely, against Gaia BH3 and the gap's edge.
+    inputs:
+      - src_plot_ground_comparison
+      - src_style
+      - orbit_fit#baseline
+      - companion_mass#baseline
+      - dr4_black_holes
+    recipe:
+      command: >-
+        python {inputs.src_plot_ground_comparison} --fit {inputs.orbit_fit#baseline}
+        --mass {inputs.companion_mass#baseline} --black-holes {inputs.dr4_black_holes}
         --out {output}
 
 universes:

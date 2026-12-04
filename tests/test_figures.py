@@ -167,3 +167,24 @@ def test_masses_table(tmp_path):
     assert rows["uncalibrated"]["in_gap"] == "yes" and rows["orbital"]["in_gap"] == "no"
     assert rows["orbital"]["tension_sigma"] == "" and rows["velocities_only"]["kind"] == "minimum"
     assert 0 <= float(rows["orbital"]["p_heavier_than_bh3"]) <= 1
+
+
+def test_ground_comparison(tmp_path):
+    import csv
+    bh = tmp_path / "bh.csv"
+    rows = list(csv.DictReader(open(RESULTS / "dr4_black_holes.csv")))
+    for r in rows:
+        r.setdefault("period_error", "3.5")   # until the refetched table carries it
+    with open(bh, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    pngs = []
+    for name in ("a.png", "b.png"):
+        run("plot_ground_comparison.py", "--fit", RESULTS / "baseline/orbit_fit.json",
+            "--mass", RESULTS / "baseline/companion_mass.json", "--black-holes", bh,
+            "--out", tmp_path / name)
+        pngs.append(tmp_path / name)
+    with Image.open(pngs[0]) as image:
+        assert image.width >= 1800
+    assert pngs[0].read_bytes() == pngs[1].read_bytes()

@@ -15,7 +15,7 @@ from pathlib import Path
 
 QUERY = """
 SELECT gaia_black_hole_name, source_id, m1, m1_lower, m1_upper, m2, m2_lower, m2_upper,
-       period, parallax, phot_g_mean_mag
+       period, period_error, parallax, phot_g_mean_mag
 FROM gaiadr4.bh_two_body_orbit
 WHERE confidence_level = 1
 ORDER BY gaia_black_hole_candidate_id

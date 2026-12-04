@@ -35,6 +35,9 @@ inputs:
     description: The joint fit of positions and velocities, with the fit's three decisions.
   src_fit_orbit:
     path: src/fit_orbit.py
+  src_companion_mass:
+    path: src/companion_mass.py
+    description: Weighs the companion from the fitted orbit, given the two levers.
 
 outputs:
   candidate_search:
@@ -145,9 +148,27 @@ outputs:
         --outliers {decisions.outliers} --noise {decisions.noise}
         --measurements {decisions.measurements} --out {output}
 
+  companion_mass:
+    type: metric
+    format: json
+    label: The companion's mass
+    description: >-
+      The dark companion's mass in this universe, with the visible star's mass, the parallax
+      and distance, and the star's orbit in AU that it rests on; with 2000 draws.
+    inputs: [src_companion_mass, src_orbit, src_gaia_io, orbit_fit, star_catalogue]
+    decisions: [primary_mass, distance]
+    recipe:
+      command: >-
+        python {inputs.src_companion_mass} --fit {inputs.orbit_fit}
+        --catalogue {inputs.star_catalogue} --primary-mass {decisions.primary_mass}
+        --distance {decisions.distance} --out {output}
+
 universes:
   baseline:
-    description: The search as first made, with the cuts the literature supports.
+    description: >-
+      The main route: the search's cuts from the literature, the fit's choices, the visible
+      star's mass from its spectral energy distribution, and the distance from the orbit
+      itself, so that Gaia's parallax calibration doesn't enter.
     decisions:
       search.heavy_cut: above_5_msun
       search.dark_cut: below_0_2
@@ -155,6 +176,26 @@ universes:
       outliers: clip_5_sigma
       noise: inflate_per_dataset
       measurements: per_ccd
+      primary_mass: sed
+      distance: orbital
+  gsp_phot_mass:
+    description: >-
+      Baseline with the visible star's mass from GSP-Phot, the route behind DR4's binary
+      masses, which put the companion in the gap.
+    derived_from: baseline
+    decisions: {primary_mass: gsp_phot}
+  calibrated_parallax:
+    description: >-
+      Baseline with the distance from Gaia's calibrated parallax: a second distance,
+      independent of the orbit's own.
+    derived_from: baseline
+    decisions: {distance: calibrated}
+  face_value_parallax:
+    description: >-
+      Baseline with Gaia's parallax taken at face value, ignoring its known offset: does the
+      answer survive it?
+    derived_from: baseline
+    decisions: {distance: uncalibrated}
 
 decisions:
   outliers:
@@ -183,6 +224,36 @@ decisions:
     options:
       per_ccd:
         label: Each CCD's measurement on its own
+  primary_mass:
+    label: The visible star's mass
+    rationale: >-
+      The companion's mass depends on the visible star's: for a given orbit, a heavier star
+      means a heavier companion. Gaia gives two values for it.
+    options:
+      gsp_phot:
+        label: From Gaia's GSP-Phot, as in DR4's binary masses
+        description: 4.38 solar masses (16th to 84th percentile 4.19 to 4.56), from nss_masses.
+      sed:
+        label: From the star's spectral energy distribution, as in DR4's black-hole catalogue
+        description: 0.8 ± 0.1 solar masses.
+        insights: [dr4_primary_mass_unreliable]
+  distance:
+    label: How the wobble's angle becomes a size
+    rationale: >-
+      Gaia measures the star's orbit as an angle on the sky; its size in AU, and so the
+      companion's mass, needs the distance. The mass goes roughly as the cube of the
+      distance, so a small offset in the parallax matters.
+    options:
+      uncalibrated:
+        label: Gaia's parallax as fitted
+      calibrated:
+        label: Gaia's parallax corrected by its tentative bias for this star
+        insights: [gaia_parallax_offset]
+      orbital:
+        label: The orbit's own distance, from the velocities and the wobble
+        description: >-
+          The velocities give the orbit's size in km, the wobble gives it in mas; their
+          ratio is the parallax, with no use of Gaia's.
 
 prior_insights:
   pair_instability_gap:
@@ -251,6 +322,22 @@ prior_insights:
       - doi: 10.48550/arXiv.2612.04279
         location: {value: page=8}
         quote: {exact: "the GSP-Phot parameters are unreliable"}
+  gaia_parallax_offset:
+    label: Gaia's parallax offset
+    claim: >-
+      Gaia's parallaxes are offset from the truth by a few tens of microarcseconds, by an
+      amount that depends on the star's magnitude, colour and position on the sky.
+    evidence:
+      - doi: 10.48550/arXiv.2012.01742
+        quote:
+          exact: >-
+            their parallaxes are biased, that is systematically offset from the expected
+            distribution around zero, by a few tens of microarcsec
+      - doi: 10.48550/arXiv.2012.01742
+        quote:
+          exact: >-
+            The parallax bias is found to depend in a non-trivial way on (at least) the
+            magnitude, colour, and ecliptic latitude of the source
 
 findings:
   heaviest_dark_companion:

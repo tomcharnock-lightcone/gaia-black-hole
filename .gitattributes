@@ -45,3 +45,5 @@ results/**/star_windows.vot annex.largefiles=largerthan=100kb
 results/**/star_field.jpg annex.largefiles=largerthan=100kb
 
 results/**/orbit_fit.json annex.largefiles=largerthan=100kb
+
+results/**/companion_mass.json annex.largefiles=largerthan=2mb

@@ -1,0 +1,55 @@
+{
+  "address": "mass_gap",
+  "content_hash": "sha256:ccf6266dd315336f8c53d061fc09d7ba7a7c39d76511f4e6c940f49a566cea87",
+  "generated_by": {
+    "commit": "80ae5c8ce8bdeb0c4321eaaff9a4df7d3b9c537c",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T14:34:05.186Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:43933becf124e2393260fdd7bf8c35b10d3d45f694a33afbc587d605802d4985",
+        "entry": "src_plot_mass_gap",
+        "size": 4984
+      },
+      {
+        "content_hash": "sha256:5c305de17593dd161ad91a111065ea037de9c72b4d32657b572aea82dfed7a4a",
+        "entry": "src_style",
+        "size": 2211
+      },
+      {
+        "content_hash": "sha256:1082ad3a7703f6d7406713d786a3d0f79ead12f7f1d5b8c93468c3e53ef0ee9e",
+        "entry": "dr4_black_holes",
+        "size": 3562
+      },
+      {
+        "content_hash": "sha256:5a5a1d9c1b4a6be5df5d492f77dbf73c25336f18b24630db1ad4f291b21a69f8",
+        "entry": "search.candidates#baseline",
+        "size": 8297
+      },
+      {
+        "content_hash": "sha256:9e328f8c006a367cc2ecdf93f440e35c9623408ce9ee9703f32b6d929e8f7352",
+        "entry": "companion_mass#face_value_parallax",
+        "size": 26274
+      },
+      {
+        "content_hash": "sha256:66b22810123cadf6ff2965b9d5689939e0bb723e374d8569aca6835777af2e6f",
+        "entry": "companion_mass#calibrated_parallax",
+        "size": 26255
+      },
+      {
+        "content_hash": "sha256:3822b2b6d17e503fcb24465bdffdb9df79df2b3ec3e40c264aadeb166b10aa7e",
+        "entry": "companion_mass#baseline",
+        "size": 26276
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T14:34:03.924Z"
+  },
+  "size": 157378,
+  "spec_version": "0.1.0"
+}

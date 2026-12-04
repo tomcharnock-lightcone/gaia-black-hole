@@ -508,6 +508,26 @@ prior_insights:
     evidence:
       - artifact: with_gsp_phot.companion_mass#gsp_phot_mass
 
+  dr4_ground_velocities:
+    label: DR4's orbit for BH15, with ground-based velocities
+    claim: >-
+      For Gaia BH15, DR4's black-hole catalogue fitted the orbit to Gaia's velocities and to
+      ground-based ones of its own, which made the orbit more precise: a period of
+      2620.7 ± 3.5 days.
+    evidence:
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=4}
+        quote: {exact: "for BH15, we used RVs from the RVS spectra and from this work"}
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=4}
+        quote:
+          exact: >-
+            The precision of the resulting orbital parameters is higher, which reduces the
+            uncertainty of the mass of the dark companion
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=7}
+        quote: {exact: "2620.7 ± 3.5"}
+
 findings:
   heaviest_dark_companion:
     label: The heaviest dark companion
@@ -609,3 +629,17 @@ findings:
       - doi: 10.48550/arXiv.2612.04279
         location: {value: page=8}
         quote: {exact: "the GSP-Phot parameters are unreliable"}
+  why_ours_is_wider:
+    label: Why our mass is less precise than DR4's
+    claim: >-
+      By the orbit's own distance our companion has 36.9 (32.1–42.9) M☉, against DR4's
+      37.4 ± 1.7 M☉: the same mass, less precisely. Gaia alone covers less than one orbit, so
+      our period, 2569 (2397–2749) days, is uncertain by 7 per cent, against DR4's 0.13 per
+      cent with ground-based velocities added; and by the orbit's own distance the mass
+      rests on the period and the velocity amplitude.
+    evidence:
+      - artifact: orbit_parameters
+      - artifact: masses
+      - doi: 10.48550/arXiv.2612.04279
+        location: {value: page=7}
+        quote: {exact: "2620.7 ± 3.5"}

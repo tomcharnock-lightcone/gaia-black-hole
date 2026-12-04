@@ -1,0 +1,55 @@
+{
+  "address": "orbit_fit#face_value_parallax",
+  "content_hash": "sha256:9f747447cf5f3d90f71dfd554ac0b6d2243ded247e1aa69ec8ebc22c711c7f5a",
+  "generated_by": {
+    "commit": "3797fc66b0865e93fddd20fa7f8b8a67f5aab63c",
+    "environment": {
+      "iri": "urn:lightcone:env:sha256:8b44ae7590ad9fe5278576d2b5e90fdae25e6b6eff845255cccc92048bf617a4"
+    },
+    "finished": "2026-12-04T14:03:02.811Z",
+    "inputs": [
+      {
+        "content_hash": "sha256:63d518b6e12335a81f6f63cc22587fb37af1716e7d24c4e1c42f0746c0a6390a",
+        "entry": "src_fit_orbit",
+        "size": 2944
+      },
+      {
+        "content_hash": "sha256:897d3a2a774bfeddc6f5bda17088ee067c326b35e1c9ecc426b4e4019f0921cc",
+        "entry": "src_fitting",
+        "size": 5502
+      },
+      {
+        "content_hash": "sha256:8a5bd252374dd0ab9afa9bde85f6180eee27ce20a0a2c0bca136e967be8df88f",
+        "entry": "src_orbit",
+        "size": 4615
+      },
+      {
+        "content_hash": "sha256:5582910091b30bb56de49eea1e1e24beaf62c3a9421d9b1e0e05786f62a5a407",
+        "entry": "src_gaia_io",
+        "size": 5067
+      },
+      {
+        "content_hash": "sha256:0a1b0ced7724327c310c92dfcb586389151f4d3c6c712f2ebf649819b608741e",
+        "entry": "star_positions",
+        "size": 113001
+      },
+      {
+        "content_hash": "sha256:d654af3aa5f45ecafc353a1904c63fd506ec5dd970ad05b80ac807f95c858b57",
+        "entry": "star_velocities",
+        "size": 5823
+      },
+      {
+        "content_hash": "sha256:063707fa8598dd8de55dce8eca7d460525c5ef26e601c88dca234a3afdf902ec",
+        "entry": "star_catalogue",
+        "size": 853
+      }
+    ],
+    "runner": {
+      "id": "lightcone-cli",
+      "version": "0.6.0rc3.dev12+g99be101ea"
+    },
+    "started": "2026-12-04T14:03:01.071Z"
+  },
+  "size": 583008,
+  "spec_version": "0.1.0"
+}

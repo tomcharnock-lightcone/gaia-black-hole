@@ -1,5 +1,5 @@
 ---
-title: The Milky Way's most massive stellar black hole, weighed with Gaia, and the pair-instability mass gap
+title: Gaia's parallax zero-point keeps the Milky Way's most massive stellar black hole out of the pair-instability gap
 ---
 
 +++ {"part": "abstract"}
@@ -9,15 +9,19 @@ no measurable light orbits a red giant, Gaia DR4 4144158418573343744 (Gaia BH15)
 table of binary masses puts it at
 {astra:value col=m2 where="rank=1" sig=2}`search.outputs.candidates`$\,M_\odot$, inside the
 pair-instability mass gap, where stars are not expected to leave black holes. We fit the
-star's orbit to Gaia's position measurements and radial velocities. With the distance taken
-from the orbit itself, the companion has
-{astra:value col=m2_msun where="route=orbital" sig=3}`outputs.masses`$\,M_\odot$: likely the
-most massive stellar black hole known in the Milky Way, heavier than Gaia BH3 with
-probability {astra:value col=p_heavier_than_bh3 where="route=orbital" sig=2}`outputs.masses`,
-and below the gap. It enters the gap only if Gaia's parallax is taken without its zero-point
-correction, or if the visible star is given the mass of Gaia's photometric pipeline, which
-rests on a wrong distance. Gaia's positions or velocities alone cannot settle it; together
-they do.
+star's orbit to Gaia's position measurements and radial velocities. Whether the companion is
+in the gap turns on Gaia's parallax zero-point: with the parallax at face value it has
+{astra:value col=m2_msun where="route=uncalibrated" sig=3}`outputs.masses`$\,M_\odot$, inside
+the gap; with the zero-point correction,
+{astra:value col=m2_msun where="route=calibrated" sig=3}`outputs.masses`$\,M_\odot$, below it.
+The orbit gives a distance of its own, with no parallax at all, and it sides with the
+correction: the companion then has
+{astra:value col=m2_msun where="route=orbital" sig=3}`outputs.masses`$\,M_\odot$, below the
+gap, and is likely the most massive stellar black hole known in the Milky Way, heavier than
+Gaia BH3 with probability
+{astra:value col=p_heavier_than_bh3 where="route=orbital" sig=2}`outputs.masses`. Without the
+zero-point correction, Gaia's data would put the Milky Way's heaviest black hole where theory
+says none should form.
 
 +++
 
@@ -203,16 +207,23 @@ Together they pin it down.
 :label: fig-gap
 :::
 
-DR4's binary masses and our fit rest on the same Gaia measurements, so the difference
-between their masses comes from the two inputs. With the photometric
-pipeline's mass for the visible star, the companion is pushed up towards the gap; with
-Gaia's parallax at face value, the star sits further away, its orbit is larger, and the
-companion lands in the gap. With the visible star's mass from its spectral energy
-distribution, and either the orbit's own distance or the zero-point-corrected parallax,
-the companion is below the gap. The orbit's own distance sides with the zero-point
-correction, though at
-{astra:value col=tension_sigma where="route=uncalibrated" sig=2}`outputs.masses`σ this is a
-preference rather than a proof.
+The zero-point correction decides whether this black hole is in the gap. Taken at face
+value, Gaia's parallax puts the star further away, its orbit is larger, and the companion
+lands in the gap; corrected, it falls below. The two cannot both be right, and the orbit
+gives an independent check: its own distance, which uses no parallax at all, lies
+{astra:value col=tension_sigma where="route=calibrated" sig=1}`outputs.masses`σ from the
+corrected parallax and
+{astra:value col=tension_sigma where="route=uncalibrated" sig=2}`outputs.masses`σ from the
+uncorrected one. This supports the correction rather than proves it, but it means the gap's
+lower edge does not have to give way: had the zero-point gone uncorrected, Gaia's data would
+have put the Milky Way's heaviest known stellar black hole inside the gap
+({astra}`the orbit sides with the correction <findings.calibration_confirmed>`).
+
+DR4's binary masses rest on the same Gaia measurements as our fit, and put the companion in
+the gap for a second reason: they take the visible star's mass from the photometric
+pipeline, which overestimated its distance and so its mass. With the mass from the star's
+spectral energy distribution, and either the orbit's own distance or the corrected
+parallax, the companion is below the gap.
 
 By the orbit's own distance, the companion is heavier than Gaia BH3 with probability
 {astra:value col=p_heavier_than_bh3 where="route=orbital" sig=2}`outputs.masses`
@@ -238,12 +249,15 @@ parallax at face value (right).
 
 ## Conclusion
 
-Gaia DR4 4144158418573343744, Gaia BH15, holds a dark companion of
+Gaia's parallax zero-point correction keeps Gaia DR4 4144158418573343744, Gaia BH15, out of
+the pair-instability gap. Without it, the companion would weigh
+{astra:value col=m2_msun where="route=uncalibrated" sig=2}`outputs.masses`$\,M_\odot$, where
+theory says no star leaves a black hole; with it, or with the orbit's own distance, which
+needs no parallax and sides with the correction, it weighs
 {astra:value col=m2_msun where="route=orbital" sig=2}`outputs.masses`$\,M_\odot$: likely the
-most massive stellar black hole known in the Milky Way, and below the pair-instability gap
-({astra}`conclusion <findings.conclusion>`). It enters the gap only through Gaia's parallax
-without its zero-point correction, or through a mass for the visible star that rests on a
-wrong distance. The gap's lower edge survives this star.
+most massive stellar black hole known in the Milky Way, and below the gap
+({astra}`conclusion <findings.conclusion>`). The gap's lower edge survives this star, as long
+as Gaia's parallaxes are corrected for their zero-point.
 
 Our mass is limited by Gaia's coverage of less than one orbit, which leaves the period
 uncertain by {astra:value col=half_width_pct where="parameter=period" sig=1}`outputs.orbit_parameters`

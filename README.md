@@ -5,11 +5,12 @@ analysis searches them for a visible star orbiting something heavy and dark, and
 heaviest such companion around a red giant, Gaia DR4 4144158418573343744. DR4's binary
 masses put it inside the pair-instability mass gap, where no star should leave a black hole;
 DR4's black-hole catalogue, which calls the star Gaia BH15, puts it below. We weigh the
-companion ourselves from Gaia's individual position measurements and radial velocities:
-about 37 M☉, below the gap, and likely the most massive stellar black hole
-known in the Milky Way. Two inputs decide it, the distance that turns the angular size of the
-star's orbit into AU and the visible star's own mass, and both are decisions of the analysis,
-with the alternatives kept on record.
+companion ourselves from Gaia's individual position measurements and radial velocities.
+Whether it lands in the gap turns on Gaia's parallax zero-point: uncorrected, the companion
+has about 53 M☉, in the gap; corrected, or with the orbit's own distance, which needs no
+parallax and sides with the correction, about 37 M☉, below it, and likely the most massive
+stellar black hole known in the Milky Way. The distance and the visible star's mass are
+decisions of the analysis, with the alternatives kept on record.
 
 The analysis is written in [ASTRA](https://astra-spec.org) (`astra.yaml`) and run with
 [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli) (`lc`). Its findings,

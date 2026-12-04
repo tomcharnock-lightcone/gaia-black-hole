@@ -6,11 +6,12 @@ description: |
   Gaia DR4 estimates the masses of over half a million binary stars. Searching them for
   visible stars that orbit something heavy and dark, the heaviest companion belongs to a red
   giant, Gaia DR4 4144158418573343744, which DR4's binary masses put at 48 M☉: inside the
-  pair-instability mass gap, where no star should leave a black hole. Weighing it ourselves
-  from Gaia's position measurements and radial velocities, it has 37 M☉: likely the most
-  massive stellar black hole known in the Milky Way, and below the gap. Two inputs decide
-  whether it lands in the gap: the distance, which turns the angular size of the star's
-  orbit into AU, and the visible star's own mass.
+  pair-instability mass gap, where no star should leave a black hole. We weigh it ourselves
+  from Gaia's position measurements and radial velocities. Whether it lands in the gap
+  turns on Gaia's parallax zero-point: uncorrected, the companion has 53 M☉, in the gap;
+  corrected, or with the orbit's own distance, which needs no parallax and sides with the
+  correction, 35 to 37 M☉, below it. It is then likely the most massive stellar black hole
+  known in the Milky Way.
 tags: [gaia, black-hole, astrometry, example]
 
 analyses:
@@ -661,16 +662,16 @@ findings:
       - artifact: distances
       - artifact: distance_check
   conclusion:
-    label: Likely the Milky Way's most massive stellar black hole, below the gap
+    label: The zero-point correction keeps it out of the gap
     claim: >-
-      From Gaia's data, Gaia DR4 4144158418573343744, Gaia BH15, holds a dark
-      companion of 36.9 (32.1–42.9) M☉: likely the most massive stellar black hole known in
-      the Milky Way, heavier than Gaia BH3 with probability 0.81, and below the
-      pair-instability gap. It enters the gap only through Gaia's parallax taken at face
-      value, which gives 53.5 M☉, or GSP-Phot's mass for the visible star, which gives 43 to
-      48 M☉. The orbit's own distance, which needs no parallax, sides against the first,
-      and DR4's black-hole catalogue against the second; that catalogue, adding
-      ground-based velocities, finds 37.4 ± 1.7 M☉.
+      Gaia's parallax zero-point correction keeps Gaia DR4 4144158418573343744, Gaia BH15,
+      out of the pair-instability gap. Without it the companion would have 53.5 (40.8–69.2)
+      M☉, inside the gap; with it, or with the orbit's own distance, which needs no parallax
+      and sides with the correction, 36.9 (32.1–42.9) M☉: likely the most massive stellar
+      black hole known in the Milky Way, heavier than Gaia BH3 with probability 0.81, and
+      below the gap. GSP-Phot's mass for the visible star, which DR4's black-hole catalogue
+      finds unreliable, would also push it towards the gap, to 43 to 48 M☉. That catalogue,
+      adding ground-based velocities, finds 37.4 ± 1.7 M☉.
     evidence:
       - artifact: masses
       - artifact: mass_gap

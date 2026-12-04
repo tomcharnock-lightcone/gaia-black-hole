@@ -43,6 +43,8 @@ inputs:
     path: src/distances.py
   src_plot_distance_check:
     path: src/plot_distance_check.py
+  src_plot_sky_view:
+    path: src/plot_sky_view.py
 
 outputs:
   candidate_search:
@@ -200,6 +202,19 @@ outputs:
         --masses {inputs.companion_mass#face_value_parallax}
         {inputs.companion_mass#calibrated_parallax} {inputs.companion_mass#baseline}
         --out {output}
+
+  sky_view:
+    type: figure
+    format: png
+    label: The star, as a telescope and as Gaia sees it
+    description: >-
+      The star's field from Pan-STARRS, 6 arcmin across, beside twelve of the small windows
+      Gaia recorded around it over five years, at their true shape.
+    inputs: [src_plot_sky_view, src_style, src_gaia_io, star_field, star_windows, star_positions]
+    recipe:
+      command: >-
+        python {inputs.src_plot_sky_view} --field {inputs.star_field}
+        --windows {inputs.star_windows} --positions {inputs.star_positions} --out {output}
 
 universes:
   baseline:

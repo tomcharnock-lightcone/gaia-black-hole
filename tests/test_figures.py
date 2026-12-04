@@ -67,3 +67,15 @@ def test_distance_check(tmp_path):
     with Image.open(pngs[0]) as image:
         assert image.width >= 1600
     assert pngs[0].read_bytes() == pngs[1].read_bytes()
+
+
+def test_sky_view(tmp_path):
+    pngs = []
+    for name in ("a.png", "b.png"):
+        run("plot_sky_view.py", "--field", RESULTS / "star_field.jpg",
+            "--windows", RESULTS / "star_windows.vot", "--positions", RESULTS / "star_positions.csv",
+            "--out", tmp_path / name)
+        pngs.append(tmp_path / name)
+    with Image.open(pngs[0]) as image:
+        assert image.width >= 2000
+    assert pngs[0].read_bytes() == pngs[1].read_bytes()

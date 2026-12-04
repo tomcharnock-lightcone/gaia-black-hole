@@ -115,6 +115,51 @@ def read_velocities(path: Path) -> Velocities:
     return Velocities(np.array(t), np.array(v), np.array(s))
 
 
+@dataclass(frozen=True)
+class Window:
+    """One of Gaia's own CCD windows around the star: a small image, in electrons."""
+
+    transit: int
+    t_yr: float                 # years from J2017.5, the mean of the transit's positions
+    samples: np.ndarray         # shape (along scan, across scan)
+    sample_size_al_mas: float
+    sample_size_ac_mas: float
+
+
+def read_windows(path: Path, positions: Positions | None = None) -> list[Window]:
+    """The AF1 window of each transit where it is two-dimensional (g_class 0 or 1, G <= 13).
+
+    Per DR4's datamodel, af19_samples lists AF1 first, in the order read off the CCD: for
+    a 2-D window, the across-scan samples of each along-scan (TDI) line, line by line. AF1
+    holds n_samp_al[1] x n_samp_ac[1] samples (18 x 6). The archive serves only the first
+    156 samples of af19_samples for these transits, but AF1's 108 are complete.
+    """
+    from astropy.io.votable import parse  # only this reader needs astropy
+
+    table = parse(str(path)).get_first_table().array
+    times = {}
+    if positions is not None:
+        for transit in np.unique(positions.transit):
+            times[int(transit)] = float(np.mean(positions.t_yr[positions.transit == transit]))
+    windows = []
+    for row in table:
+        n_al = int(np.ma.getdata(row["n_samp_al"])[1])
+        n_ac = int(np.ma.getdata(row["n_samp_ac"])[1])
+        if int(row["g_class"]) > 1 or n_ac < 2:
+            continue
+        samples = np.asarray(np.ma.getdata(row["af19_samples"]), dtype=float)[: n_al * n_ac]
+        if samples.size < n_al * n_ac or not np.all(np.isfinite(samples)):
+            continue
+        transit = int(row["transit_id"])
+        windows.append(Window(
+            transit=transit, t_yr=times.get(transit, math.nan),
+            samples=samples.reshape(n_al, n_ac),
+            sample_size_al_mas=float(np.ma.getdata(row["sample_size_al"])[1]),
+            sample_size_ac_mas=float(np.ma.getdata(row["sample_size_ac"])[1]),
+        ))
+    return sorted(windows, key=lambda w: (w.t_yr, w.transit))
+
+
 def per_transit(pos: Positions) -> Positions:
     """Average each transit's CCD measurements into one, weighting by their errors."""
     out: dict[str, list[float]] = {k: [] for k in ("t", "theta", "fw", "w", "s", "transit")}

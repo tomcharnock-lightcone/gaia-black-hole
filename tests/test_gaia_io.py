@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from gaia_io import NS_PER_YEAR, T_REF_YR, read_catalogue, read_positions, read_velocities
+from gaia_io import NS_PER_YEAR, T_REF_YR, read_catalogue, read_positions, read_velocities, read_windows
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 
@@ -46,3 +46,14 @@ def test_reads_the_catalogue_row():
     row = read_catalogue(RESULTS / "star_catalogue.csv")
     assert row["source_id"] == "4144158418573343744"
     assert abs(row["tentative_parallax_bias"] - (-0.05132712727)) < 1e-9
+
+
+def test_reads_gaias_own_windows():
+    pos = read_positions(RESULTS / "star_positions.csv")
+    windows = read_windows(RESULTS / "star_windows.vot", pos)
+    assert len(windows) == 44                      # the transits with 2-D windows
+    assert sum(np.isfinite(w.t_yr) for w in windows) == 43   # one transit has no used position
+    for w in windows:
+        assert w.samples.shape == (18, 6)          # AF1: 18 along scan, 6 across
+        peak = np.unravel_index(np.argmax(w.samples), w.samples.shape)
+        assert 3 <= peak[0] <= 14 and 1 <= peak[1] <= 4   # the star sits near the middle

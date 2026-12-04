@@ -37,3 +37,11 @@ def test_positions_request_is_dr4_epoch_astrometry():
 def test_windows_come_as_votable():
     _, data = request("windows", "4144158418573343744", gaia_archive)
     assert (data["RETRIEVAL_TYPE"], data["FORMAT"]) == ("EPOCH_IMAGE", "votable")
+
+
+def test_black_holes_request_asks_for_the_confirmed_ones():
+    from fetch_black_holes import request as bh_request
+    url, data = bh_request(gaia_archive)
+    assert url == "https://gea.esac.esa.int/tap-server/tap/sync"
+    assert "FROM gaiadr4.bh_two_body_orbit" in data["QUERY"]
+    assert "confidence_level = 1" in data["QUERY"]

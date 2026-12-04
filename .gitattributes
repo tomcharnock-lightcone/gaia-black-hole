@@ -54,3 +54,5 @@ results/**/distance_check.png annex.largefiles=largerthan=2mb
 results/**/sky_view.jpg annex.largefiles=largerthan=2mb
 
 results/**/wobble.png annex.largefiles=largerthan=2mb
+
+results/**/dr4_black_holes.csv annex.largefiles=largerthan=100kb

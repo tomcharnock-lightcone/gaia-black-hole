@@ -47,6 +47,8 @@ inputs:
     path: src/plot_sky_view.py
   src_plot_wobble:
     path: src/plot_wobble.py
+  src_fetch_black_holes:
+    path: src/fetch_black_holes.py
 
 outputs:
   candidate_search:
@@ -230,6 +232,19 @@ outputs:
       command: >-
         python {inputs.src_plot_wobble} --positions {inputs.star_positions}
         --fit {inputs.orbit_fit#baseline} --out {output}
+
+  dr4_black_holes:
+    type: data
+    format: csv
+    label: Gaia DR4's black holes
+    description: >-
+      The 26 confirmed black holes of DR4's black-hole catalogue (confidence level 1), with
+      both masses, for context.
+    inputs: [src_fetch_black_holes, search.src_gaia_archive]
+    recipe:
+      command: >-
+        python {inputs.src_fetch_black_holes} --archive {inputs.search.src_gaia_archive}
+        --out {output}
 
 universes:
   baseline:

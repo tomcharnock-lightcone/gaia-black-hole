@@ -85,6 +85,12 @@ output type, which is not in a release yet (December 2026). The paper renders wi
 - **Gaia's windows.** For this star the Gaia archive serves only part of the 2-D CCD
   windows. AF1's 18 × 6 samples are complete, and those are what `sky_view` shows.
 
+## Licence
+
+The code is under the MIT licence (`LICENSE`). The data keep their own terms: Gaia's are
+open and free to use with credit to ESA/Gaia/DPAC, and the Pan-STARRS image is credited
+below.
+
 ## Acknowledgements
 
 This work has made use of data from the European Space Agency (ESA) mission Gaia

@@ -160,11 +160,12 @@ outputs:
       - star_positions
       - star_velocities
       - star_catalogue
-    decisions: [outliers, noise, measurements]
+    decisions: [fit_data, outliers, noise, measurements]
     recipe:
       command: >-
         python {inputs.src_fit_orbit} --positions {inputs.star_positions}
         --velocities {inputs.star_velocities} --catalogue {inputs.star_catalogue}
+        --fit-data {decisions.fit_data}
         --outliers {decisions.outliers} --noise {decisions.noise}
         --measurements {decisions.measurements} --out {output}
 
@@ -336,11 +337,25 @@ universes:
       search.heavy_cut: above_5_msun
       search.dark_cut: below_0_2
       search.darkness_evidence: measured_flux_ratio
+      fit_data: positions_and_velocities
       outliers: clip_5_sigma
       noise: inflate_per_dataset
       measurements: per_ccd
       primary_mass: sed
       distance: orbital
+  velocities_only:
+    description: >-
+      Baseline with Gaia's radial velocities alone: a minimum mass for the companion, which
+      needs no inclination and no distance at all.
+    derived_from: baseline
+    decisions: {fit_data: velocities_only}
+  positions_only:
+    description: >-
+      Baseline with Gaia's positions alone, as Gaia's own position-only orbits are made.
+      With no velocities the orbit gives no distance of its own, so the distance is Gaia's
+      parallax with its zero-point correction.
+    derived_from: baseline
+    decisions: {fit_data: positions_only, distance: calibrated}
   calibrated_parallax:
     description: >-
       Baseline with the distance from Gaia's parallax with its zero-point correction: a second distance,
@@ -355,6 +370,21 @@ universes:
     decisions: {distance: uncalibrated}
 
 decisions:
+  fit_data:
+    label: Which of Gaia's measurements the orbit is fitted to
+    rationale: >-
+      Gaia measures the star's position on the sky and its radial velocity. The positions
+      give the orbit's shape, size in angle and inclination; the velocities give its size
+      in kilometres, independent of distance. Each alone tells part of the story: the
+      velocities alone give a minimum mass with no distance at all, and the positions
+      alone cover less than one of the star's orbits.
+    options:
+      positions_and_velocities:
+        label: Positions and velocities together
+      velocities_only:
+        label: The radial velocities alone
+      positions_only:
+        label: The positions alone
   outliers:
     label: Which position measurements to trust
     rationale: >-

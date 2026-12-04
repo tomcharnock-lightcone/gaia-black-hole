@@ -3,11 +3,16 @@
 The period, eccentricity and time of periastron are found by nonlinear least squares;
 for each trial of those three, everything else (position, proper motion, parallax, the
 Thiele-Innes constants, the systemic velocity and the velocity amplitude) is solved
-exactly by linear least squares. Three choices are the analysis's decisions:
+exactly by linear least squares. Four choices are the analysis's decisions:
 
+- fit_data: positions and velocities together, or either alone
 - outliers: which position measurements to drop (DR4 warns of a few grossly deviating ones)
 - noise: how to treat errors that are too small for the scatter
 - measurements: each CCD as its own measurement, or each transit's CCDs averaged
+
+With one kind of measurement alone, the other's parameters are left out of the fit: from
+velocities alone there is no orbit on the sky, no inclination and no parallax; from
+positions alone there is no velocity amplitude, and so no distance from the orbit itself.
 
 The uncertainty comes from the fit's covariance, as draws from a multivariate normal.
 """
@@ -26,13 +31,23 @@ from orbit import (astrometric_design, orbital_parallax, rv_design,
 OUTLIERS = {"clip_5_sigma": 5.0}
 NOISE = {"inflate_per_dataset"}
 MEASUREMENTS = {"per_ccd", "per_transit"}
+FIT_DATA = {  # (uses positions, uses velocities)
+    "positions_and_velocities": (True, True),
+    "positions_only": (True, False),
+    "velocities_only": (False, True),
+}
 
 NAMES = ["P_yr", "e", "tp_yr", "aT", "dT", "pmra", "pmdec", "plx", "A", "B", "F", "G",
          "gamma", "Kc", "Ks"]
 
 
+POSITION_PARAMS = list(range(3, 12))
+VELOCITY_PARAMS = list(range(12, 15))
+
+
 @dataclass(frozen=True)
 class JointFit:
+    names: list[str]            # the parameters fitted, in order
     values: np.ndarray
     covariance: np.ndarray
     inflation_positions: float
@@ -44,22 +59,35 @@ class JointFit:
     chi2_velocities: float
 
 
-def _residuals(params, pos, vel, fp, fv):
+def _residuals(active_values, active, pos, vel, fp, fv):
+    params = np.zeros(len(NAMES))
+    params[active] = active_values
     P, e, tp = params[:3]
-    rp = (pos.w_mas - astrometric_design(pos.t_yr, pos.theta_rad, pos.parallax_factor, P, e, tp) @ params[3:12])
-    rv = (vel.rv_kms - rv_design(vel.t_yr, P, e, tp) @ params[12:15])
-    return np.concatenate([rp / (pos.sigma_mas * fp), rv / (vel.sigma_kms * fv)])
+    parts = []
+    if len(pos.w_mas):
+        rp = pos.w_mas - astrometric_design(pos.t_yr, pos.theta_rad, pos.parallax_factor, P, e, tp) @ params[3:12]
+        parts.append(rp / (pos.sigma_mas * fp))
+    if len(vel.rv_kms):
+        rv = vel.rv_kms - rv_design(vel.t_yr, P, e, tp) @ params[12:15]
+        parts.append(rv / (vel.sigma_kms * fv))
+    return np.concatenate(parts)
 
 
 def _linear(nonlinear, pos, vel, fp, fv):
-    """For given (P, e, tp), the best linear parameters and the weighted residuals."""
+    """For given (P, e, tp), the best linear parameters and the weighted residuals.
+    A data set with no measurements gives zeros and no residuals."""
     P, e, tp = nonlinear
-    Dp = astrometric_design(pos.t_yr, pos.theta_rad, pos.parallax_factor, P, e, tp) / (pos.sigma_mas * fp)[:, None]
-    Dv = rv_design(vel.t_yr, P, e, tp) / (vel.sigma_kms * fv)[:, None]
-    lp, *_ = np.linalg.lstsq(Dp, pos.w_mas / (pos.sigma_mas * fp), rcond=None)
-    lv, *_ = np.linalg.lstsq(Dv, vel.rv_kms / (vel.sigma_kms * fv), rcond=None)
-    res = np.concatenate([pos.w_mas / (pos.sigma_mas * fp) - Dp @ lp, vel.rv_kms / (vel.sigma_kms * fv) - Dv @ lv])
-    return lp, lv, res
+    lp, lv = np.zeros(9), np.zeros(3)
+    rp = rv = np.zeros(0)
+    if len(pos.w_mas):
+        Dp = astrometric_design(pos.t_yr, pos.theta_rad, pos.parallax_factor, P, e, tp) / (pos.sigma_mas * fp)[:, None]
+        lp, *_ = np.linalg.lstsq(Dp, pos.w_mas / (pos.sigma_mas * fp), rcond=None)
+        rp = pos.w_mas / (pos.sigma_mas * fp) - Dp @ lp
+    if len(vel.rv_kms):
+        Dv = rv_design(vel.t_yr, P, e, tp) / (vel.sigma_kms * fv)[:, None]
+        lv, *_ = np.linalg.lstsq(Dv, vel.rv_kms / (vel.sigma_kms * fv), rcond=None)
+        rv = vel.rv_kms / (vel.sigma_kms * fv) - Dv @ lv
+    return lp, lv, np.concatenate([rp, rv])
 
 
 def _best_nonlinear(pos, vel, fp, fv, P0, e0, tp0):
@@ -75,33 +103,45 @@ def _best_nonlinear(pos, vel, fp, fv, P0, e0, tp0):
 
 
 def fit_joint(pos: Positions, vel: Velocities, *, P0_yr: float, e0: float, tp0_yr: float,
-              outliers: str, noise: str, measurements: str) -> JointFit:
-    if outliers not in OUTLIERS or noise not in NOISE or measurements not in MEASUREMENTS:
-        raise ValueError(f"unknown option: {outliers}, {noise}, {measurements}")
+              outliers: str, noise: str, measurements: str,
+              fit_data: str = "positions_and_velocities") -> JointFit:
+    if (outliers not in OUTLIERS or noise not in NOISE or measurements not in MEASUREMENTS
+            or fit_data not in FIT_DATA):
+        raise ValueError(f"unknown option: {fit_data}, {outliers}, {noise}, {measurements}")
+    use_pos, use_vel = FIT_DATA[fit_data]
     if measurements == "per_transit":
         pos = per_transit(pos)
+    if not use_pos:
+        pos = Positions(*(field[:0] for field in (pos.t_yr, pos.theta_rad, pos.parallax_factor,
+                                                   pos.w_mas, pos.sigma_mas, pos.transit)))
+    if not use_vel:
+        vel = Velocities(vel.t_yr[:0], vel.rv_kms[:0], vel.sigma_kms[:0])
+    active = [0, 1, 2] + (POSITION_PARAMS if use_pos else []) + (VELOCITY_PARAMS if use_vel else [])
     fp = fv = 1.0
     n_clipped = 0
     for iteration in range(4):
         nl = _best_nonlinear(pos, vel, fp, fv, P0_yr, e0, tp0_yr)
         lp, lv, res = _linear(nl, pos, vel, fp, fv)
         rp, rv = res[: len(pos.w_mas)], res[len(pos.w_mas):]
-        if iteration == 0:
+        if iteration == 0 and use_pos:
             keep = np.abs(rp) < OUTLIERS[outliers] * np.sqrt(np.mean(rp**2))
             n_clipped = int(np.sum(~keep))
             pos = Positions(*(field[keep] for field in (pos.t_yr, pos.theta_rad, pos.parallax_factor,
                                                          pos.w_mas, pos.sigma_mas, pos.transit)))
             continue
         # inflate_per_dataset: scale each data set's errors until its reduced chi-squared is 1
-        fp *= np.sqrt(np.sum(rp**2) / (len(rp) - 12))
-        fv *= np.sqrt(np.sum(rv**2) / (len(rv) - 6))
+        if use_pos:
+            fp *= np.sqrt(np.sum(rp**2) / (len(rp) - 12))   # 9 linear and 3 orbital parameters
+        if use_vel:
+            fv *= np.sqrt(np.sum(rv**2) / (len(rv) - 6))    # 3 linear and 3 orbital parameters
     nl = _best_nonlinear(pos, vel, fp, fv, P0_yr, e0, tp0_yr)
     lp, lv, _ = _linear(nl, pos, vel, fp, fv)
-    final = least_squares(_residuals, np.concatenate([nl, lp, lv]), args=(pos, vel, fp, fv))
+    start = np.concatenate([nl, lp, lv])[active]
+    final = least_squares(_residuals, start, args=(active, pos, vel, fp, fv))
     covariance = np.linalg.inv(final.jac.T @ final.jac)
     res = final.fun
     return JointFit(
-        values=final.x, covariance=covariance,
+        names=[NAMES[i] for i in active], values=final.x, covariance=covariance,
         inflation_positions=float(fp), inflation_velocities=float(fv),
         n_clipped=n_clipped, n_positions=len(pos.w_mas), n_velocities=len(vel.rv_kms),
         chi2_positions=float(np.sum(res[: len(pos.w_mas)] ** 2)),
@@ -110,14 +150,18 @@ def fit_joint(pos: Positions, vel: Velocities, *, P0_yr: float, e0: float, tp0_y
 
 
 def draws(fit: JointFit, n: int, seed: int) -> dict[str, np.ndarray]:
-    """Draws of the orbit's physical quantities, from the fit's covariance."""
+    """Draws of the orbit's physical quantities, from the fit's covariance: those the
+    measurements fitted can give."""
     rng = np.random.default_rng(seed)
     x = rng.multivariate_normal(fit.values, fit.covariance, size=n, method="eigh")
-    x = x[(x[:, 1] >= 0) & (x[:, 1] < 1)]
-    a0, inc, omega, Omega = thiele_innes_to_campbell(*x[:, 8:12].T)
-    K = np.hypot(x[:, 13], x[:, 14])
-    return {
-        "P_yr": x[:, 0], "e": x[:, 1], "tp_yr": x[:, 2], "plx_mas": x[:, 7],
-        "a0_mas": a0, "inc_deg": inc, "omega_deg": omega, "Omega_deg": Omega, "K_kms": K,
-        "plx_orbital_mas": orbital_parallax(a0, K, x[:, 0], x[:, 1], inc),
-    }
+    x = x[(x[:, 1] >= 0) & (x[:, 1] < 1) & (x[:, 0] > 0)]
+    col = {name: x[:, i] for i, name in enumerate(fit.names)}
+    out = {"P_yr": col["P_yr"], "e": col["e"], "tp_yr": col["tp_yr"]}
+    if "A" in col:
+        a0, inc, omega, Omega = thiele_innes_to_campbell(col["A"], col["B"], col["F"], col["G"])
+        out.update(plx_mas=col["plx"], a0_mas=a0, inc_deg=inc, omega_deg=omega, Omega_deg=Omega)
+    if "Kc" in col:
+        out["K_kms"] = np.hypot(col["Kc"], col["Ks"])
+    if "A" in col and "Kc" in col:
+        out["plx_orbital_mas"] = orbital_parallax(out["a0_mas"], out["K_kms"], out["P_yr"], out["e"], out["inc_deg"])
+    return out

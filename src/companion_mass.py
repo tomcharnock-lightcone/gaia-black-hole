@@ -16,6 +16,11 @@ distance:
 - orbital: the parallax the orbit itself implies, from the velocities and the wobble
 
 The star's orbit has size a1 = a0 / parallax (AU), and Kepler's third law gives the mass.
+
+From velocities alone the fit gives no orbit on the sky, so no inclination and no use for
+a distance: the velocities give a1 sin(i) = K P sqrt(1 - e^2) / (2 pi) directly, and taking
+sin(i) = 1 gives the companion's minimum mass. From positions alone there is no orbit's own
+distance, which needs the velocities.
 """
 
 from __future__ import annotations
@@ -27,7 +32,7 @@ from pathlib import Path
 import numpy as np
 
 from gaia_io import read_catalogue
-from orbit import companion_mass
+from orbit import AU_KM, YEAR_S, companion_mass
 
 SEED = 20261202
 N_KEPT = 2000
@@ -58,10 +63,17 @@ def parallax_draws(choice: str, draws: dict, row: dict) -> np.ndarray:
 
 
 def weigh(draws: dict, row: dict, primary_mass: str, distance: str, seed: int = SEED) -> dict:
-    """The companion's mass and what it rests on, as draws."""
+    """The companion's mass and what it rests on, as draws. From velocities alone, the
+    minimum mass (sin i = 1) and the minimum size of the star's orbit, with no distance."""
     rng = np.random.default_rng(seed)
     n = len(draws["P_yr"])
     m1 = primary_mass_draws(primary_mass, row, n, rng)
+    if "a0_mas" not in draws:
+        P, e = draws["P_yr"], draws["e"]
+        a1_sini = draws["K_kms"] * P * YEAR_S * np.sqrt(1 - e**2) / (2 * np.pi) / AU_KM
+        return {"m1_msun": m1, "a1_au": a1_sini, "m2_msun": companion_mass(a1_sini, P, m1)}
+    if distance == "orbital" and "plx_orbital_mas" not in draws:
+        raise SystemExit("the orbit's own distance needs the velocities, which this fit did not use")
     plx = parallax_draws(distance, draws, row)
     a1 = draws["a0_mas"] / plx
     return {"m1_msun": m1, "parallax_mas": plx, "distance_kpc": 1 / plx, "a1_au": a1,
@@ -80,7 +92,8 @@ def main() -> None:
     fit = json.loads(args.fit.read_text())
     draws = {k: np.array(v) for k, v in fit["draws"].items()}
     result = weigh(draws, read_catalogue(args.catalogue), args.primary_mass, args.distance)
-    out = {"primary_mass": args.primary_mass, "distance": args.distance,
+    kind = "mass" if "parallax_mas" in result else "minimum mass, from velocities alone"
+    out = {"primary_mass": args.primary_mass, "distance": args.distance, "kind": kind,
            **{k: summary(v) for k, v in result.items()},
            "draws_m2_msun": [round(float(x), 4) for x in result["m2_msun"][:N_KEPT]]}
     args.out.parent.mkdir(parents=True, exist_ok=True)

@@ -3,7 +3,8 @@
 Usage:
     python src/fit_orbit.py --positions results/star_positions.csv \
         --velocities results/star_velocities.csv --catalogue results/star_catalogue.csv \
-        --outliers clip_5_sigma --noise inflate_per_dataset --measurements per_ccd --out fit.json
+        --fit-data positions_and_velocities --outliers clip_5_sigma \
+        --noise inflate_per_dataset --measurements per_ccd --out fit.json
 
 The catalogue row gives the starting period, eccentricity and time of periastron.
 """
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fitting import MEASUREMENTS, NAMES, NOISE, OUTLIERS, draws, fit_joint
+from fitting import FIT_DATA, MEASUREMENTS, NOISE, OUTLIERS, draws, fit_joint
 from gaia_io import read_catalogue, read_positions, read_velocities
 
 SEED = 20261202
@@ -33,6 +34,7 @@ def main() -> None:
     parser.add_argument("--positions", type=Path, required=True)
     parser.add_argument("--velocities", type=Path, required=True)
     parser.add_argument("--catalogue", type=Path, required=True)
+    parser.add_argument("--fit-data", choices=sorted(FIT_DATA), default="positions_and_velocities")
     parser.add_argument("--outliers", choices=sorted(OUTLIERS), required=True)
     parser.add_argument("--noise", choices=sorted(NOISE), required=True)
     parser.add_argument("--measurements", choices=sorted(MEASUREMENTS), required=True)
@@ -44,12 +46,14 @@ def main() -> None:
         read_positions(args.positions), read_velocities(args.velocities),
         P0_yr=row["period"] / 365.25, e0=row["eccentricity"], tp0_yr=row["t_periastron"] / 365.25,
         outliers=args.outliers, noise=args.noise, measurements=args.measurements,
+        fit_data=args.fit_data,
     )
     d = draws(fit, N_DRAWS, SEED)
     errors = np.sqrt(np.diag(fit.covariance))
     result = {
-        "parameters": {n: round(float(v), 6) for n, v in zip(NAMES, fit.values)},
-        "errors": {n: round(float(v), 6) for n, v in zip(NAMES, errors)},
+        "fit_data": args.fit_data,
+        "parameters": {n: round(float(v), 6) for n, v in zip(fit.names, fit.values)},
+        "errors": {n: round(float(v), 6) for n, v in zip(fit.names, errors)},
         "covariance": [[round(float(c), 12) for c in row_] for row_ in fit.covariance],
         "fit": {
             "inflation_positions": round(fit.inflation_positions, 4),

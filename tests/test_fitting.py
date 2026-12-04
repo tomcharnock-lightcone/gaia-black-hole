@@ -80,3 +80,20 @@ def test_orbit_fit_json_is_deterministic(tmp_path):
     assert outs[0] == outs[1]
     fit = json.loads(outs[0])
     assert {"parameters", "errors", "covariance", "fit", "derived", "draws"} <= set(fit)
+
+
+def test_velocities_alone_give_no_orbit_on_the_sky(star):
+    pos, vel, row = star
+    fit = fit_joint(pos, vel, **start(row), **CHOICES, fit_data="velocities_only")
+    d = draws(fit, 2000, seed=20261202)
+    assert "a0_mas" not in d and "plx_mas" not in d
+    assert 45 < np.median(d["K_kms"]) < 80   # 16 velocities over less than one orbit: loose
+    assert fit.n_positions == 0
+
+
+def test_positions_alone_give_no_velocity_amplitude(star):
+    pos, vel, row = star
+    fit = fit_joint(pos, vel, **start(row), **CHOICES, fit_data="positions_only")
+    d = draws(fit, 2000, seed=20261202)
+    assert "K_kms" not in d and "plx_orbital_mas" not in d
+    assert "a0_mas" in d and fit.n_velocities == 0

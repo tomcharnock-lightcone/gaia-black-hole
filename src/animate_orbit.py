@@ -48,8 +48,12 @@ def main() -> None:
     mass = json.loads(args.mass.read_text())
     P, e = fit["P_yr"]["median"], fit["e"]["median"]
     a1, m1, m2 = mass["a1_au"]["median"], mass["m1_msun"]["median"], mass["m2_msun"]["median"]
-    d_kpc = mass["distance_kpc"]["median"]
-    colour, route = ROUTE[mass["distance"]]
+    if "distance_kpc" in mass:
+        colour, route = ROUTE[mass["distance"]]
+        numbers = f"companion {m2:.0f} M☉, star {m1:.1f} M☉, {mass['distance_kpc']['median']:.2f} kpc away"
+    else:   # velocities alone: no inclination, no distance; the smallest orbit and mass
+        colour, route = style.TEXT, "from the velocities alone, inclination unknown: the smallest orbit"
+        numbers = f"companion at least {m2:.0f} M☉, star {m1:.1f} M☉"
 
     xs, ys = positions(P, e, a1, N_FRAMES)
     xb, yb = -xs * m1 / m2, -ys * m1 / m2   # the companion, opposite, smaller by M1/M2
@@ -60,8 +64,13 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(7.2, 7.2), dpi=100)
     fig.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.86)
-    ax.set_xlim(*XLIM)
-    ax.set_ylim(*YLIM)
+    # The same frame for every route, so sizes compare, unless an orbit needs more room.
+    xlo, xhi = min(XLIM[0], -a1 * (1 + e) - 3), max(XLIM[1], a1 * (1 - e) + 3)
+    half = max((xhi - xlo) / 2, YLIM[1], a1 * np.sqrt(1 - e**2) + 3)
+    xmid = (xlo + xhi) / 2
+    ax.set_xlim(xmid - half, xmid + half)
+    ax.set_ylim(-half, half)
+    x0, y0 = xmid - half, -half            # bottom-left corner, for the key and labels
     ax.set_aspect("equal")
     ax.set_axis_off()
 
@@ -71,22 +80,22 @@ def main() -> None:
         ax.text(0, -r - 0.9, f"{name}'s orbit", color=style.MUTED, fontsize=9, ha="center")
     full_x, full_y = positions(P, e, a1, 400)
     ax.plot(full_x, full_y, color=colour, lw=1.2, alpha=0.45)
-    ax.plot([XLIM[1] - 7, XLIM[1] - 2], [YLIM[0] + 1.5] * 2, color=style.TEXT, lw=2)
-    ax.text(XLIM[1] - 4.5, YLIM[0] + 2.2, "5 AU", color=style.TEXT, fontsize=10, ha="center")
+    u = 2 * half / 36                      # one layout unit, 1 AU on the standard frame
+    ax.plot([x0 + 2 * half - 7 * u, x0 + 2 * half - 2 * u], [y0 + 1.5 * u] * 2, color=style.TEXT, lw=2)
+    ax.text(x0 + 2 * half - 4.5 * u, y0 + 2.2 * u, f"{5 * u:.0f} AU", color=style.TEXT, fontsize=10, ha="center")
     # key
-    ax.plot(XLIM[0] + 1.5, YLIM[0] + 4.2, "o", ms=11, color="#ffd27a", mec="#fff4d6", mew=1.2)
-    ax.text(XLIM[0] + 2.8, YLIM[0] + 4.2, "the red giant", color=style.TEXT, fontsize=10, va="center")
-    ax.plot(XLIM[0] + 1.5, YLIM[0] + 2.4, "o", ms=8, color="#000000", mec=style.MUTED, mew=1.5)
-    ax.text(XLIM[0] + 2.8, YLIM[0] + 2.4, "the dark companion", color=style.TEXT, fontsize=10, va="center")
+    ax.plot(x0 + 1.5 * u, y0 + 4.2 * u, "o", ms=11, color="#ffd27a", mec="#fff4d6", mew=1.2)
+    ax.text(x0 + 2.8 * u, y0 + 4.2 * u, "the red giant", color=style.TEXT, fontsize=10, va="center")
+    ax.plot(x0 + 1.5 * u, y0 + 2.4 * u, "o", ms=8, color="#000000", mec=style.MUTED, mew=1.5)
+    ax.text(x0 + 2.8 * u, y0 + 2.4 * u, "the dark companion", color=style.TEXT, fontsize=10, va="center")
 
     trail, = ax.plot([], [], color=colour, lw=2.5)
     star, = ax.plot([], [], "o", ms=15, color="#ffd27a", mec="#fff4d6", mew=1.5)
     hole, = ax.plot([], [], "o", ms=9, color="#000000", mec=style.MUTED, mew=1.5)
-    clock = ax.text(XLIM[0] + 1, YLIM[1] - 1.5, "", color=style.MUTED, fontsize=11, va="top")
+    clock = ax.text(x0 + u, -y0 - 1.5 * u, "", color=style.MUTED, fontsize=11, va="top")
 
     fig.text(0.04, 0.955, "A red giant and its dark companion, to scale", color=style.TEXT, fontsize=15)
-    fig.text(0.04, 0.915, f"companion {m2:.0f} M☉, star {m1:.1f} M☉, {d_kpc:.2f} kpc away",
-             color=colour, fontsize=12)
+    fig.text(0.04, 0.915, numbers, color=colour, fontsize=12)
     fig.text(0.04, 0.88, route, color=style.MUTED, fontsize=11)
 
     def frame(k):

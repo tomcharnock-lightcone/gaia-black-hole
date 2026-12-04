@@ -8,11 +8,12 @@ description: |
   giant, Gaia DR4 4144158418573343744, which DR4's binary masses put at 48 M☉ (1σ range
   39–60 M☉): inside the pair-instability mass gap, where no star should leave a black
   hole. We weigh it ourselves from Gaia's position measurements and radial velocities.
-  Whether it lands in the gap turns on Gaia's parallax zero-point: uncorrected, the
-  companion has 53.5 (40.8–69.2) M☉, in the gap; corrected, 34.6 (26.7–44.4) M☉, or with
-  the orbit's own distance, which needs no parallax and sides with the correction, 36.9
-  (32.1–42.9) M☉, below it. It is then likely the most massive stellar black hole known in
-  the Milky Way.
+  Gaia's parallax zero-point decides how far towards the gap it lies: uncorrected, the
+  companion has 53.3 (38.0–72.4) M☉, in the gap; corrected, 34.5 (24.8–46.3) M☉; by the
+  orbit's own distance, which needs no parallax and leans towards the correction, 38.7
+  (32.2–47.9) M☉, below the gap's edge. It is likely the most massive stellar black hole
+  known in the Milky Way, though Gaia's five years, less than one orbit, cannot place it
+  firmly against the gap's edge.
 tags: [gaia, black-hole, astrometry, example]
 
 analyses:
@@ -419,9 +420,9 @@ decisions:
   noise:
     label: How far to believe the stated errors
     rationale: >-
-      Gaia's errors can be too small for a given star: this one is a pulsating giant, which
-      moves its light and its spectrum. We scale the errors of the positions and of the
-      velocities, each by its own factor, until the fit is consistent with them.
+      Gaia's stated errors can be too small for a given star. We scale the errors of the
+      positions and of the velocities, each by its own factor, until the fit is consistent
+      with them.
     options:
       inflate_per_dataset:
         label: Scale each data set's errors to fit
@@ -648,23 +649,25 @@ findings:
   dr4_disagrees_with_itself:
     label: Two masses in DR4
     claim: >-
-      Gaia DR4 gives two masses for this companion: 48 (39–60) M☉ in its binary
-      masses, inside the gap, with the visible star at 4.38 M☉; and 37.4 ± 1.7 M☉ in
-      its black-hole catalogue, below the gap, with the visible star at 0.8 M☉. Which is right
-      turns on the visible star's mass, and on the distance that turns the orbit's angular
-      size into AU.
+      Gaia DR4 gives two masses for this companion: 48 (39–60) M☉ in its binary masses,
+      inside the gap, with the visible star at 4.38 M☉; and 37.4 ± 1.7 M☉ in its black-hole
+      catalogue, below the gap, with the visible star at 0.8 M☉. The binary mass needs no
+      parallax: DR4's orbit for the star, its velocity amplitude, period, eccentricity and
+      inclination, with the visible star at 4.38 M☉, gives 48.5 M☉. Which is right turns on
+      the visible star's mass and on the orbit.
     evidence:
       - artifact: search.candidates#baseline
+      - artifact: star_catalogue
       - doi: 10.48550/arXiv.2612.04279
         location: {value: page=8}
         quote: {exact: "Gaia BH15 likely hosts the most massive BH of the sample"}
   mass_from_the_orbit:
     label: The companion's mass, from the orbit alone
     claim: >-
-      From Gaia's own positions and velocities, with the visible star at 0.8 M☉
-      and the distance from the orbit itself, the companion has 36.9 (32.1–42.9) M☉: below
-      the pair-instability gap, and in agreement with DR4's black-hole catalogue
-      (37.4 ± 1.7 M☉).
+      From Gaia's own positions and velocities, with the visible star at 0.8 M☉ and the
+      distance from the orbit itself, the companion has 38.7 (32.2–47.9) M☉, in agreement
+      with DR4's black-hole catalogue (37.4 ± 1.7 M☉). Its range reaches the gap's lower
+      edge.
     evidence:
       - artifact: companion_mass#baseline
       - artifact: orbit_fit#baseline
@@ -674,58 +677,55 @@ findings:
   two_distances_agree:
     label: Two distances agree
     claim: >-
-      The orbit's own distance, 2.80 (2.66–2.96) kpc, and the distance from Gaia's parallax
-      with its zero-point correction, 2.73 (2.65–2.81) kpc, agree. With that parallax the
-      companion has 34.6
-      (26.7–44.4) M☉.
+      The orbit's own distance, 2.84 (2.70–3.02) kpc, and the distance from Gaia's parallax
+      with its zero-point correction, 2.72 (2.61–2.84) kpc, agree. With that parallax the
+      companion has 34.5 (24.8–46.3) M☉.
     evidence:
-      - artifact: companion_mass#baseline
+      - artifact: distances
       - artifact: companion_mass#calibrated_parallax
   face_value_in_the_gap:
     label: At face value, in the gap
     claim: >-
-      Taken at face value, Gaia's parallax puts the star at 3.17 (3.06–3.28) kpc and the
-      companion at 53.5 (40.8–69.2) M☉, inside the gap: Gaia's known parallax
-      offset alone moves the companion into it or out of it.
+      Taken at face value, Gaia's parallax puts the star at 3.16 (3.01–3.32) kpc and the
+      companion at 53.3 (38.0–72.4) M☉, in the gap: the parallax's zero-point alone makes
+      the companion half as heavy again.
     evidence:
       - artifact: companion_mass#face_value_parallax
       - artifact: companion_mass#calibrated_parallax
   calibration_confirmed:
-    label: The orbit sides with the zero-point correction
+    label: The orbit leans towards the zero-point correction
     claim: >-
-      The orbit gives a distance that uses no parallax at all, and it sides with Gaia's
-      zero-point correction: Gaia's parallax with the correction sits 0.4σ from it, at
-      face value 1.8σ. The 53.5 (40.8–69.2) M☉ in the gap at face value is the parallax's zero-point
-      offset's doing, not the star's.
+      The orbit gives a distance that uses no parallax at all. Gaia's parallax with its
+      zero-point correction sits 0.6σ from it, and at face value 1.3σ: the orbit leans
+      towards the correction, without settling the question.
     evidence:
       - artifact: distances
       - artifact: distance_check
   conclusion:
-    label: The zero-point correction keeps it out of the gap
+    label: The zero-point decides how far towards the gap Gaia puts it
     claim: >-
-      Gaia's parallax zero-point correction keeps Gaia DR4 4144158418573343744, Gaia BH15,
-      out of the pair-instability gap. Without it the companion would have 53.5 (40.8–69.2)
-      M☉, inside the gap; with it, or with the orbit's own distance, which needs no parallax
-      and sides with the correction, 36.9 (32.1–42.9) M☉: likely the most massive stellar
-      black hole known in the Milky Way, heavier than Gaia BH3 with probability 0.81, and
-      below the gap. GSP-Phot's mass for the visible star, which DR4's black-hole catalogue
-      finds unreliable, would also push it towards the gap: 43.0 (38.0–49.1) M☉ in our fit, 48
-      (39–60) M☉ in DR4's binary masses. That catalogue,
-      adding ground-based velocities, finds 37.4 ± 1.7 M☉.
+      From Gaia's data, the parallax zero-point decides how far towards the pair-instability
+      gap Gaia DR4 4144158418573343744, Gaia BH15, lies. Uncorrected, the companion has
+      53.3 (38.0–72.4) M☉, in the gap; corrected, 34.5 (24.8–46.3) M☉; by the orbit's own
+      distance, which needs no parallax and leans towards the correction, 38.7 (32.2–47.9)
+      M☉, below the gap's lower edge but within reach of it. Gaia's five years cover less
+      than one orbit, so its data alone cannot place the companion firmly against that edge;
+      DR4's black-hole catalogue, adding ground-based velocities that pin the period, finds
+      37.4 ± 1.7 M☉, below it.
     evidence:
       - artifact: masses
       - artifact: mass_gap
       - artifact: distance_check
       - doi: 10.48550/arXiv.2612.04279
-        location: {value: page=8}
-        quote: {exact: "the GSP-Phot parameters are unreliable"}
+        location: {value: page=7}
+        quote: {exact: "2620.7 ± 3.5"}
   why_ours_is_wider:
     label: Why our mass is less precise than DR4's
     claim: >-
-      By the orbit's own distance our companion has 36.9 (32.1–42.9) M☉, against DR4's
-      37.4 ± 1.7 M☉: the same mass, less precisely. Gaia's five years cover less than one orbit, so
-      our period, 2569 (2397–2749) days, is uncertain by 7 per cent, against DR4's 0.13 per
-      cent with ground-based velocities added; and by the orbit's own distance the mass
+      By the orbit's own distance our companion has 38.7 (32.2–47.9) M☉, against DR4's
+      37.4 ± 1.7 M☉: the same mass, less precisely. Gaia's five years cover less than one
+      orbit, so our period, 2590 (2370–2823) days, is uncertain by 9 per cent, against 0.13
+      per cent with ground-based velocities added; and by the orbit's own distance the mass
       rests on the period and the velocity amplitude.
     evidence:
       - artifact: orbit_parameters
@@ -736,9 +736,9 @@ findings:
   likely_heaviest:
     label: Likely heavier than Gaia BH3
     claim: >-
-      By the orbit's own distance, the companion is heavier than
-      Gaia BH3 (32.7 M☉), the heaviest stellar black hole known in the Milky Way before
-      DR4, with probability 0.81.
+      By the orbit's own distance, the companion is heavier than Gaia BH3 (32.7 M☉), the
+      heaviest stellar black hole known in the Milky Way before DR4, in 82 per cent of our
+      draws.
     evidence:
       - artifact: masses
       - doi: 10.48550/arXiv.2404.10486

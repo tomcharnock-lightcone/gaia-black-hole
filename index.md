@@ -1,6 +1,5 @@
 ---
 title: A dark companion to Gaia DR4 4144158418573343744
-astra_universe: universes.baseline
 ---
 
 :::{note} Reading this page
@@ -20,8 +19,7 @@ be a black hole. So we ask: is there a black hole among Gaia's binaries?
 
 ## Data
 
-We start from DR4's table of binary masses, `nss_masses`. We take two files from it
-({astra}`inputs`):
+We start from DR4's table of binary masses, `nss_masses`. We take two files from it:
 
 - {astra}`inputs.binary_masses`: every binary whose unseen companion is above one solar
   mass even at the lower end of its uncertainty. It holds both masses and the companion's
@@ -70,14 +68,14 @@ binaries they stand out at the top:
 :label: fig-search
 :::
 
-The heaviest companion, around the red giant Gaia DR4
-{astra:value col=source_id where="rank=1"}`outputs.candidates`, has
+The heaviest companion, around the red giant Gaia DR4 4144158418573343744, has
 {astra:value col=m2 where="rank=1" sig=2}`outputs.candidates` solar masses
 ({astra:value col=m2_lower where="rank=1" sig=2}`outputs.candidates` to
 {astra:value col=m2_upper where="rank=1" sig=2}`outputs.candidates` at the 16th and 84th
 percentiles).
 
 :::{astra} findings.heaviest_dark_companion
+:compact:
 :::
 
 ## Next

@@ -9,3 +9,24 @@ description: |
   From Gaia's individual position measurements and radial velocities we fit the orbit
   ourselves, weigh the unseen companion, and ask whether it can only be a black hole.
 tags: [gaia, black-hole, astrometry, example]
+
+inputs:
+  binary_masses:
+    path: data/gaia/binary_masses.csv
+    label: Gaia DR4 binary masses (companion above 1 M☉)
+    description: >-
+      The 43,139 binaries in Gaia DR4's nss_masses whose unseen companion is above 1 solar
+      mass even at its 16th percentile, with both masses and the companion's flux ratio.
+      A broad slice: the analysis makes its own cuts.
+  binary_mass_counts:
+    path: data/gaia/binary_mass_counts.csv
+    label: All Gaia DR4 binary masses, binned
+    description: >-
+      All 558,610 binaries in nss_masses with both masses, counted in bins of 0.05 dex,
+      to show where the heavy companions sit among them.
+  src_fetch_binaries:
+    path: src/fetch_binaries.py
+    description: How the two binary-mass files were fetched; run once by hand, read by no output.
+  src_gaia_archive:
+    path: src/gaia_archive.py
+    description: Patient downloads from the Gaia archive and CDS, with retries.

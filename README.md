@@ -65,7 +65,8 @@ connections.
 
 Keeping figures, metrics and tables in git, and data in git-annex, needs lc's storage by
 output type, which is not in a release yet (December 2026). The paper renders with
-`myst start`, with a MySTRA built against `@astra-spec/sdk` 0.2.0-rc2 or later.
+`myst start`, which fetches the MySTRA plugin and the ASTRA article theme at the releases
+pinned in `myst.yml`.
 
 ## Method notes
 

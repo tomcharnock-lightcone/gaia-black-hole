@@ -57,6 +57,7 @@ outputs:
 decisions:
   heavy_cut:
     label: How heavy counts as heavy
+    tags: [search]
     rationale: >-
       A black hole must outweigh the heaviest neutron stars, about 2.35 M☉, and black holes
       are not seen below about 5 M☉. DR4 gives each mass with its 1σ confidence interval and
@@ -67,6 +68,7 @@ decisions:
         insights: [heaviest_neutron_star, black_hole_lower_mass_gap]
   dark_cut:
     label: How dark counts as dark
+    tags: [search]
     rationale: >-
       An ordinary star of 5 M☉ or more would add light comparable to the visible star's, or
       far more: a flux ratio, the companion's light over the visible star's, near or above 1.
@@ -80,6 +82,7 @@ decisions:
         insights: [flux_ratio_measures_companion_light, heavy_stars_are_bright]
   darkness_evidence:
     label: What counts as evidence that the companion is dark
+    tags: [search]
     rationale: >-
       Gaia measures a companion's flux ratio only where it combines positions with
       velocities. For an orbit from positions alone it has none, and records the ratio's

@@ -49,7 +49,7 @@ with the evidence each rests on, are in `astra.yaml`; the paper is `index.md`.
 ## Running it
 
 ```bash
-uv tool install lightcone-cli          # a version that keeps figures in git (see below)
+uv tool install lightcone-cli==0.6.0rc4  # a version that keeps figures in git (see below)
 git clone <this repository> && cd gaia-black-hole
 lc init .                              # the environment: Python and its libraries, git-annex
 CLUSTER=$(lc compute launch --wait)
@@ -64,7 +64,7 @@ recipes from the Gaia archive and CDS; while DR4 is new, the archive can be slow
 connections.
 
 Keeping figures, metrics and tables in git, and data in git-annex, needs lc's storage by
-output type, which is not in a release yet (December 2026). The paper renders with
+output type, from lc 0.6.0rc4, a pre-release (December 2026). The paper renders with
 `myst start`, which fetches the MySTRA plugin and the ASTRA article theme at the releases
 pinned in `myst.yml`.
 
